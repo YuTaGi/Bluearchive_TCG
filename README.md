@@ -1,0 +1,1 @@
+# Bluearchive_TCG
