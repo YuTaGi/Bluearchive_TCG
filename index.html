@@ -726,6 +726,102 @@
         </div>
         <div id="adminImageManagerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
+
+      <!-- TAB 2: SOUND EFFECT STUDIO -->
+      <div id="adminPanel-sounds" class="hidden flex-1 overflow-y-auto py-3 space-y-3">
+        <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slate-200">
+            <p class="font-bold text-amber-300">ปรับแต่งเสียง Effect ของเกม</p>
+            <p class="text-slate-400 mt-0.5">ปรับคลื่นเสียง/ความถี่ หรืออัปโหลดไฟล์เสียงจริง (.mp3 / .wav) แล้วกด "ทดสอบเสียง"</p>
+          </div>
+          <button onclick="resetAllCustomSounds()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-rose-300 border border-rose-500/40 transition">
+            รีเซ็ตเสียงทั้งหมด
+          </button>
+        </div>
+        <div id="adminSoundManagerList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- TAB 3: NEW CARD CREATOR -->
+      <div id="adminPanel-cards" class="hidden flex-1 overflow-y-auto py-3">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="lg:col-span-2 bg-slate-900/90 border border-slate-700 rounded-xl p-3 space-y-2.5 text-xs">
+            <div class="font-bold text-cyan-300">สร้างการ์ดใหม่</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">ชื่อการ์ด</label>
+                <input id="newCardNameInput" type="text" placeholder="เช่น NEW STUDENT" oninput="updateNewCardPreview()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">ประเภท</label>
+                <select id="newCardTypeInput" onchange="onNewCardTypeChange()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-cyan-300">
+                  <option value="NORMAL">NORMAL (ยูนิต)</option>
+                  <option value="SPELL">SPELL</option>
+                  <option value="Q.SPELL">Q.SPELL</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Cost (0-10)</label>
+                <input id="newCardCostInput" type="number" min="0" max="10" value="2" oninput="updateNewCardPreview()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Power</label>
+                <input id="newCardPowerInput" type="number" min="0" step="500" value="2500" oninput="updateNewCardPreview()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] text-slate-400 mb-0.5">ความสามารถ (Effect Preset)</label>
+                <select id="newCardPresetInput" onchange="applyNewCardPreset()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-cyan-300">
+                  <option value="on_summon_draw_1">[เมื่อลง] จั่วการ์ด 1 ใบ</option>
+                  <option value="on_summon_gain_2_gauge">[เมื่อลง] ได้รับเกจ +2</option>
+                  <option value="on_summon_debuff_1000">[เมื่อลง] ศัตรู Power -1000</option>
+                  <option value="on_summon_debuff_2000">[เมื่อลง] ศัตรู Power -2000</option>
+                  <option value="on_summon_destroy_weakest">[เมื่อลง] ทำลายศัตรูที่อ่อนสุด</option>
+                  <option value="on_summon_heal_1">[เมื่อลง] ฟื้นฟู LIFE +1</option>
+                  <option value="on_summon_look_3">[เมื่อลง] ดู 3 ใบบนกอง เลือก 1</option>
+                  <option value="act_destroy_1">[ACT] จ่าย 2 เกจ ทำลายศัตรู 1 ใบ</option>
+                  <option value="spell_gain_2_gauge">[SPELL] ได้รับเกจ +2</option>
+                  <option value="spell_draw_2">[SPELL] จั่วการ์ด 2 ใบ</option>
+                  <option value="spell_destroy_strongest">[SPELL] ทำลายศัตรูที่แข็งสุด</option>
+                  <option value="qspell_end_battle">[Q.SPELL] บังคับจบ Attack Phase</option>
+                  <option value="none">ไม่มีความสามารถ</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] text-slate-400 mb-0.5">ข้อความเอฟเฟกต์</label>
+                <textarea id="newCardEffectTextInput" rows="2" oninput="updateNewCardPreview()" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">ลิงก์รูปภาพ (URL)</label>
+                <input id="newCardImageUrlInput" type="text" placeholder="https://..." oninput="handleNewCardImageUrl(this.value)" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">หรืออัปโหลดรูป</label>
+                <input type="file" accept="image/*" onchange="handleNewCardImageFile(this)" class="w-full text-[11px] text-slate-300" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">จำนวนใบในเด็ค (0-4)</label>
+                <input id="newCardDeckCopiesInput" type="number" min="0" max="4" value="2" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white" />
+              </div>
+              <div class="flex items-end">
+                <button onclick="createNewCustomCard()" class="w-full px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 font-bold text-xs shadow transition">
+                  ➕ เพิ่มการ์ดนี้
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3 flex flex-col items-center">
+              <div class="text-[10px] text-slate-400 mb-2">ตัวอย่างการ์ด (Live Preview)</div>
+              <div id="newCardLivePreviewBox"></div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-xs">
+              <div class="font-bold text-cyan-300 mb-2">การ์ดที่สร้างเพิ่ม (<span id="customCardsCountLabel">0</span>)</div>
+              <div id="adminCustomCardsList" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- 6.8 FRIEND PLAY & SELF-HOST P2P LOBBY MODAL -->
   <div id="p2pLobbyModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#0d1626] border-2 border-emerald-400/70 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl shadow-emerald-500/20">
@@ -1755,9 +1851,134 @@
       }
     }
 
+    function renderMulliganGrid() {
+      const grid = document.getElementById('mulliganCardsGrid');
+      if (!grid || !gameState) return;
+      grid.innerHTML = gameState.player.hand.map((cId, idx) => {
+        const picked = gameState.mulliganSelected.has(idx);
+        return `
+          <div onclick="toggleMulliganCard(${idx})" class="cursor-pointer transition ${picked ? 'ring-4 ring-rose-500 rounded-xl -translate-y-1' : 'opacity-90 hover:opacity-100 hover:-translate-y-1'}">
+            ${renderCardHTML(cId, { size: 'hand' })}
+            <div class="text-center text-[10px] font-bold mt-1 ${picked ? 'text-rose-400' : 'text-slate-400'}">
+              ${picked ? '🔄 เปลี่ยนใบนี้' : 'คลิกเพื่อเลือก'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMulliganModal() {
+      gameState.mulliganSelected.clear();
+      renderMulliganGrid();
+      document.getElementById('mulliganModal').classList.remove('hidden');
+    }
+
+    function toggleMulliganCard(idx) {
+      if (!gameState) return;
+      if (gameState.mulliganSelected.has(idx)) gameState.mulliganSelected.delete(idx);
+      else gameState.mulliganSelected.add(idx);
+      renderMulliganGrid();
+    }
+
+    function confirmMulligan(doChange) {
+      const p = gameState.player;
+      const picked = Array.from(gameState.mulliganSelected).sort((a, b) => b - a);
+      if (doChange && picked.length > 0) {
+        const returned = picked.map(idx => p.hand.splice(idx, 1)[0]);
+        const drawn = p.deck.splice(0, returned.length);
+        p.hand.push(...drawn);
+        p.deck = shuffleArray([...p.deck, ...returned]);
+        SoundFX.draw();
+        addLog(`🔄 คุณเปลี่ยนการ์ดเริ่มต้น ${returned.length} ใบ (Mulligan)`, 'player');
+      } else {
+        addLog('คุณใช้การ์ดเริ่มต้นชุดนี้ (ไม่เปลี่ยน)', 'player');
+      }
+      gameState.mulliganSelected.clear();
+      document.getElementById('mulliganModal').classList.add('hidden');
+      renderAll();
+      if (p2pSession.connected && p2pSession.role === 'host') {
+        broadcastFullStateToPeer();
+      }
+    }
+
+    function confirmRestartGame() {
+      if (p2pSession.connected && p2pSession.role === 'guest') {
+        showToast('เฉพาะ Host เท่านั้นที่เริ่มเกมใหม่ได้');
+        return;
+      }
+      if (confirm('ต้องการเริ่มเกมใหม่หรือไม่? (เกมที่เล่นอยู่จะหายไป)')) {
+        startNewGame();
+      }
+    }
+
+    function changeDifficulty(value) {
+      const level = value === 'normal' ? 'normal' : 'hard';
+      if (gameState) gameState.difficulty = level;
+      showToast(level === 'hard' ? 'ตั้งระดับ AI: Hard (Tactical)' : 'ตั้งระดับ AI: Normal');
+    }
+
     function handlePhaseButton() {
-      if (gameState.activeSide !== 'player' || gameState.gameOver) return;
+      if (!gameState || gameState.activeSide !== 'player' || gameState.gameOver) return;
       cancelSelection();
+      if (gameState.phase === 'main') {
+        if (p2pSession.connected && p2pSession.role === 'guest') {
+          sendPeerMessage({ type: 'guest_action', action: 'enter_attack' });
+          return;
+        }
+        enterAttackPhase('player');
+      } else {
+        endPlayerTurn();
+      }
+    }
+
+    function beginTurn(side) {
+      if (gameState.gameOver) return;
+      const p = gameState[side];
+      const oppSide = side === 'player' ? 'ai' : 'player';
+
+      gameState.activeSide = side;
+      gameState.phase = 'main';
+      gameState.turnNumber = (gameState.turnNumber || 1) + 1;
+      gameState.selectedHandIndex = null;
+      gameState.selectedAttackerZone = null;
+      gameState.targetingMode = null;
+      p.turnCount += 1;
+      p.leaderAct1UsedThisTurn = false;
+      p.leaderAct2UsedThisTurn = false;
+
+      // "Until end of turn" effects expire on every unit when a new turn begins
+      ['player', 'ai'].forEach(s => {
+        gameState[s].field.forEach(u => {
+          if (u) {
+            u.tempPowerMod = 0;
+            u.battleIndestructible = false;
+            u.justDressed = false;
+          }
+        });
+      });
+      // Ready the turn owner's units and reset their [ACT] counters
+      p.field.forEach(u => {
+        if (u) {
+          u.rested = false;
+          u.actUsedThisTurn = 0;
+          u.soulActUsedThisTurn = 0;
+        }
+      });
+
+      // Draw 1 card (cannot draw = lose)
+      if (p.deck.length === 0) {
+        addLog(`${side === 'player' ? 'คุณ' : 'AI'} ไม่สามารถจั่วการ์ดได้!`, 'info');
+        endGame(oppSide, `${side === 'player' ? 'คุณ' : 'คู่แข่ง'}ไม่มีการ์ดในกองให้จั่ว!`);
+        return;
+      }
+      p.hand.push(p.deck.shift());
+      SoundFX.draw();
+
+      const before = p.gauge;
+      p.gauge = Math.min(10, p.gauge + getTurnGaugeGain(p.turnCount));
+      const gained = p.gauge - before;
+      SoundFX.gauge();
+
       addLog(`--- เทิร์นที่ ${p.turnCount} ของ${side === 'player' ? 'คุณ' : ' AI'} (จั่ว 1 ใบ, +${gained} เกจ) ---`, side);
       renderAll();
 
@@ -1971,6 +2192,80 @@
         return;
       }
 
+      // 1. Targeting modes: [ACT] destroy / AKO power mod / YUME attach / Leader protection
+      if (gameState.targetingMode) {
+        const mode = gameState.targetingMode;
+        if (!unit) return;
+        if (mode.type === 'act') {
+          if (!mode.allowOwnField) {
+            showToast('เลือกการ์ดบนสนามฝั่งคู่แข่งเท่านั้น');
+            return;
+          }
+          if (mode.sourceSide === 'player' && mode.sourceZone === zoneIndex) {
+            showToast('ไม่สามารถเลือกการ์ดใบเดียวกับที่ใช้ [ACT] ได้');
+            return;
+          }
+          executeActDestroy('player', zoneIndex);
+        } else if (mode.type === 'ako_mod') {
+          applyAkoPowerMod('player', zoneIndex, mode.delta);
+        } else if (mode.type === 'leader_protect') {
+          applyLeaderBattleProtection('player', zoneIndex);
+        } else if (mode.type === 'attach_yume') {
+          if (!isUnitSoul('player', zoneIndex)) {
+            showToast('ต้องเลือกการ์ดที่มีความสามารถ [Soul] เท่านั้น');
+            return;
+          }
+          attachYumeToSoulUnit('player', mode.handIndex, zoneIndex);
+        }
+        return;
+      }
+
+      // 2. Main Phase: Summon the selected hand card (NORMAL / DRESS over HINA)
+      if (gameState.phase === 'main' && gameState.selectedHandIndex !== null) {
+        const handIndex = gameState.selectedHandIndex;
+        const cardId = gameState.player.hand[handIndex];
+        if (!cardId) {
+          cancelSelection();
+          return;
+        }
+        const cost = getEffectiveHandCost('player', cardId);
+        if (gameState.player.gauge < cost) {
+          showToast(`เกจไม่พอ! ต้องการ ${cost} เกจ (คุณมี ${gameState.player.gauge} เกจ)`);
+          cancelSelection();
+          return;
+        }
+
+        const isDressCard = cardId === 'hina_swimsuit' || CARD_DB[cardId].type === 'DRESS';
+        if (isDressCard) {
+          const hinaZoneOnField = gameState.player.field.findIndex(u => u && u.cardId === 'hina');
+          if (unit && unit.cardId === 'hina') {
+            summonUnitToZone('player', handIndex, zoneIndex, true);
+            return;
+          }
+          if (unit) {
+            showToast('ช่องนี้มีการ์ดอยู่แล้ว (เลือกช่องว่าง หรือเลือกทับ [HINA] เพื่อทำ [DRESS])');
+            return;
+          }
+          if (hinaZoneOnField !== -1) {
+            // Empty zone chosen while HINA is on the field -> let the player choose DRESS or normal summon
+            openDressChoiceModal(
+              () => summonUnitToZone('player', handIndex, hinaZoneOnField, true),
+              () => summonUnitToZone('player', handIndex, zoneIndex, false)
+            );
+            return;
+          }
+          summonUnitToZone('player', handIndex, zoneIndex, false);
+          return;
+        }
+
+        if (unit) {
+          showToast('ช่องนี้มีการ์ดอยู่แล้ว กรุณาเลือกช่องว่าง');
+          return;
+        }
+        summonUnitToZone('player', handIndex, zoneIndex, false);
+        return;
+      }
+
       // 3. Battle Phase: Selecting an Attacker
       if (gameState.phase === 'battle') {
         if (gameState.player.turnCount === 1) {
@@ -2002,6 +2297,34 @@
         sendPeerMessage({ type: 'guest_action', action: 'ai_field_click', zoneIndex });
         return;
       }
+
+      // Targeting modes aimed at the opponent's field ([ACT] destroy / AKO power debuff)
+      if (gameState.targetingMode) {
+        if (!targetUnit) return;
+        const mode = gameState.targetingMode;
+        if (mode.type === 'act') {
+          executeActDestroy('ai', zoneIndex);
+        } else if (mode.type === 'ako_mod') {
+          applyAkoPowerMod('ai', zoneIndex, mode.delta);
+        } else {
+          showToast('เลือกการ์ดบนสนามฝั่งคุณเท่านั้น');
+        }
+        return;
+      }
+
+      // Only attack when in Battle Phase with a selected (Ready) attacker
+      if (gameState.phase !== 'battle' || gameState.selectedAttackerZone === null) return;
+      if (!targetUnit) return;
+
+      // Respect [Blocker] rule: must target a [Blocker] first if one exists
+      if (hasBlockerOnField('ai') && !isUnitBlocker('ai', zoneIndex)) {
+        showToast('🛡️ คู่แข่งมี [Blocker] อยู่บนสนาม! ต้องโจมตีการ์ด [Blocker] ก่อน');
+        return;
+      }
+
+      performUnitBattle('player', gameState.selectedAttackerZone, zoneIndex);
+    }
+
     function onAiLeaderClick() {
       if (gameState.gameOver) return;
       inspectCard(gameState.ai.leaderId);
@@ -2149,6 +2472,37 @@
       }
 
       renderAll();
+    }
+
+    function openAiriLookModal(sourceName = 'AIRI (BAND)') {
+      const p = gameState.player;
+      if (p.deck.length === 0) {
+        addLog(`🎸 [${sourceName}] กองการ์ดว่าง ไม่มีการ์ดให้เปิดดู`, 'effect');
+        return;
+      }
+      const topCards = p.deck.splice(0, Math.min(3, p.deck.length));
+
+      window.pickAiriLookCard = (idx) => {
+        const picked = topCards.splice(idx, 1)[0];
+        if (!picked) return;
+        p.hand.push(picked);
+        p.deck.push(...topCards);
+        document.getElementById('airiLookModal').classList.add('hidden');
+        SoundFX.draw();
+        addLog(`🎸 คุณเลือก [${CARD_DB[picked].name}] ขึ้นมือ และคืน ${topCards.length} ใบไว้ใต้กอง`, 'player');
+        renderAll();
+      };
+
+      document.getElementById('airiLookCards').innerHTML = topCards.map((cId, idx) => `
+        <div onclick="pickAiriLookCard(${idx})" class="cursor-pointer transition transform hover:-translate-y-2 hover:scale-105">
+          ${renderCardHTML(cId, { size: 'hand' })}
+          <div class="text-center mt-2">
+            <span class="px-3 py-1 rounded-full bg-cyan-400 text-slate-950 font-bold text-xs shadow">นำขึ้นมือ</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('airiLookModal').classList.remove('hidden');
     }
 
     /**
@@ -4214,6 +4568,24 @@ server.listen(PORT, '0.0.0.0', () => {
       }
     }
 
+    function copyTextareaValue(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) {
+        showToast('ยังไม่มีรหัสให้คัดลอก');
+        return;
+      }
+      const done = () => showToast('คัดลอกรหัสแล้ว!');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.value).then(done).catch(() => {
+          el.select();
+          try { document.execCommand('copy'); done(); } catch (e) { showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง'); }
+        });
+      } else {
+        el.select();
+        try { document.execCommand('copy'); done(); } catch (e) { showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง'); }
+      }
+    }
+
     function sendPeerMessage(data) {
       if (p2pSession.connected && p2pSession.channel && p2pSession.channel.readyState === 'open') {
         p2pSession.channel.send(JSON.stringify(data));
@@ -4298,7 +4670,12 @@ server.listen(PORT, '0.0.0.0', () => {
           onAiFieldZoneClick(msg.zoneIndex);
         } else if (msg.action === 'ai_leader_click') {
           onAiLeaderClick();
+        } else if (msg.action === 'enter_attack') {
+          enterAttackPhase('player');
         } else if (msg.action === 'end_turn') {
+          // Restore real sides first, then start the Host's own turn
+          gameState.ai = gameState.player;
+          gameState.player = hostPlayer;
           beginTurn('player');
           broadcastFullStateToPeer();
           return;
