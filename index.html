@@ -224,6 +224,64 @@
         linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
     }
   </style>
+
+<style id="mulligan-modal-centering-fix">
+  /* Keep the opening-hand / card-change modal centered regardless of utility CSS order. */
+  #mulliganModal.hidden { display: none !important; }
+  #mulliganModal:not(.hidden) {
+    position: fixed !important; inset: 0 !important;
+    display: flex !important; flex-direction: row !important;
+    align-items: center !important; justify-content: center !important;
+    box-sizing: border-box !important; padding: 1rem !important;
+    overflow-y: auto !important; z-index: 9999 !important;
+  }
+  #mulliganModal > div {
+    position: relative !important; margin: auto !important;
+    width: min(100%, 48rem) !important; max-height: calc(100vh - 2rem) !important;
+    overflow-y: auto !important; box-sizing: border-box !important;
+  }
+</style>
+
+
+<style id="skill-modals-centering-fix">
+  /* Keep every skill/ability choice overlay centered in the viewport. */
+  #airiLookModal, #deckSearchModal, #akoChoiceModal, #leaderQuickActModal,
+  #toramaruInterruptModal, #dressChoiceModal, #cardSkillQuickModal {
+    box-sizing: border-box !important;
+  }
+  #airiLookModal:not(.hidden), #deckSearchModal:not(.hidden),
+  #akoChoiceModal:not(.hidden), #leaderQuickActModal:not(.hidden),
+  #toramaruInterruptModal:not(.hidden), #dressChoiceModal:not(.hidden),
+  #cardSkillQuickModal:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem !important;
+    overflow-y: auto !important;
+    z-index: 9999 !important;
+  }
+  #airiLookModal.hidden, #deckSearchModal.hidden, #akoChoiceModal.hidden,
+  #leaderQuickActModal.hidden, #toramaruInterruptModal.hidden,
+  #dressChoiceModal.hidden, #cardSkillQuickModal.hidden {
+    display: none !important;
+  }
+  #airiLookModal:not(.hidden) > div, #deckSearchModal:not(.hidden) > div,
+  #akoChoiceModal:not(.hidden) > div, #leaderQuickActModal:not(.hidden) > div,
+  #toramaruInterruptModal:not(.hidden) > div, #dressChoiceModal:not(.hidden) > div,
+  #cardSkillQuickModal:not(.hidden) > div {
+    position: relative !important;
+    margin: auto !important;
+    max-height: calc(100vh - 2rem) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+</style>
+
 </head>
 <body class="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col tactical-grid">
 
@@ -1329,9 +1387,11 @@
           ? 'text-[5.5px] leading-tight line-clamp-2'
           : 'text-[6px] sm:text-[6.5px] leading-tight line-clamp-3';
 
-      const formattedEffects = card.effectText
+      // Some custom/admin cards may omit effectText; never let card rendering
+      // throw here, because inspectCard() runs before the hand-card click logic.
+      const formattedEffects = String(card.effectText || 'ไม่มีข้อความความสามารถ')
         .split('\n')
-        .map(line => `<p>${line}</p>`)
+        .map(line => `<p>${escapeHtml(line)}</p>`)
         .join('');
 
       const wrapperClass = (size === 'field' || size === 'leader')
@@ -1890,7 +1950,13 @@
     /* ==========================================================================
        6. CORE GAME FLOW: START, MULLIGAN, TURN & PHASE TRANSITIONS
        ========================================================================== */
+    let returnToMenuAfterFeature = false;
     function startNewGame() {
+      // Starting/restarting a match must cancel any pending menu-return flag.
+      // Otherwise closing a gameplay modal (mulligan, skill choice, etc.) can
+      // accidentally show the main menu over the battlefield and make the game unplayable.
+      returnToMenuAfterFeature = false;
+      document.getElementById('mainMenuOverlay')?.classList.add('hidden');
       document.getElementById('gameOverModal').classList.add('hidden');
       if (gameState && gameState.logs) {
         gameState.logs.forEach(l => clearTimeout(l.timer));
@@ -2135,13 +2201,15 @@
         return;
       }
 
-      // Toggle selection without rebuilding every card in the hand (prevents flicker).
+      // Select a card from hand. Re-render the complete board so empty field
+      // zones immediately show their summon highlight and all click handlers
+      // remain synchronized after Inspector/modal UI changes.
       if (gameState.selectedHandIndex === handIndex) {
         gameState.selectedHandIndex = null;
       } else {
         gameState.selectedHandIndex = handIndex;
       }
-      updateHandSelectionVisual();
+      renderAll();
     }
 
     function updateHandSelectionVisual() {
@@ -2330,10 +2398,8 @@
           return;
         }
 
-        if (unit) {
-          showToast('ช่องนี้มีการ์ดอยู่แล้ว กรุณาเลือกช่องว่าง');
-          return;
-        }
+        // Allow normal summon to overwrite an occupied unit zone.
+        // summonUnitToZone moves the replaced card (and its Soul cards) to Drop.
         summonUnitToZone('player', handIndex, zoneIndex, false);
         return;
       }
@@ -2436,8 +2502,9 @@
       p.gauge -= cost;
       p.hand.splice(handIndex, 1);
 
-      // If DRESS over Hina, send Hina (and any soul cards) to Drop
-      if (isDress && p.field[zoneIndex]) {
+      // Replacing a card already on this zone: send the old unit and its Soul cards to Drop.
+      // DRESS uses the same cleanup, while the normal summon can now overwrite an occupied zone too.
+      if (p.field[zoneIndex]) {
         const oldUnit = p.field[zoneIndex];
         if (oldUnit.soul && oldUnit.soul.length > 0) p.drop.push(...oldUnit.soul);
         p.drop.push(oldUnit.cardId);
@@ -3806,8 +3873,7 @@
         }
 
         return `
-          <div data-hand-index="${idx}" data-playable="${isPlayable ? '1' : '0'}" onclick="onPlayerHandCardClick(${idx})" onmouseenter="inspectCard('${cardId}')" oncontextmenu="event.preventDefault();openCardSkillQuickModal('${cardId}')" class="transition relative">
-            <button type="button" title="ดูสกิลการ์ด" onclick="event.stopPropagation();openCardSkillQuickModal('${cardId}')" class="absolute top-1 right-1 z-20 w-6 h-6 rounded-full bg-slate-950/90 border border-cyan-300 text-cyan-200 text-xs font-bold shadow">i</button>
+          <div data-hand-index="${idx}" data-playable="${isPlayable ? '1' : '0'}" onclick="onPlayerHandCardClick(${idx})" onmouseenter="inspectCard('${cardId}')" oncontextmenu="event.preventDefault();inspectCard('${cardId}')" class="transition relative">
             ${renderCardHTML(cardId, {
               size: 'hand',
               effectiveCost: effCost,
@@ -3818,13 +3884,24 @@
       }).join('');
     }
 
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
     function renderInspector() {
       const container = document.getElementById('cardInspectorContent');
-      const cardId = gameState?.inspectedCardId || 'hina_swimsuit';
-      const effCost = gameState ? getEffectiveHandCost('player', cardId) : CARD_DB[cardId].cost;
+      const requestedCardId = gameState?.inspectedCardId || 'hina_swimsuit';
+      const cardId = CARD_DB[requestedCardId] ? requestedCardId : 'hina_swimsuit';
+      const effCost = gameState && gameState.player ? getEffectiveHandCost('player', cardId) : CARD_DB[cardId].cost;
 
       container.innerHTML = `
-        ${renderCardHTML(cardId, { size: 'large', effectiveCost: effCost })}
+        <div class="flex flex-col items-center w-full gap-2">
+          ${renderCardHTML(cardId, { size: 'large', effectiveCost: effCost })}
+          <div class="w-full rounded-lg border border-slate-700 bg-slate-950/90 p-2.5 text-left">
+            <div class="text-[10px] font-bold tracking-wider text-amber-300 uppercase mb-1">ความสามารถ / Skill</div>
+            <div class="text-xs text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(CARD_DB[cardId]?.effectText || 'ไม่มีข้อความความสามารถ')}</div>
+          </div>
+        </div>
       `;
     }
 
@@ -3843,6 +3920,7 @@
         return;
       }
       document.getElementById('deckBuilderModal').classList.add('hidden');
+      restoreMenuAfterFeatureClose();
       showToast('บันทึกเด็คเรียบร้อย! กด "เริ่มใหม่" เพื่อใช้เด็คที่จัดในการดวล');
     }
 
@@ -3932,6 +4010,7 @@
     function closeCardSkillQuickModal() {
       const modal = document.getElementById('cardSkillQuickModal');
       modal.classList.add('hidden'); modal.classList.remove('flex');
+      restoreMenuAfterFeatureClose();
     }
 
     function openCardGalleryModal() {
@@ -3940,15 +4019,17 @@
       if (titleEl) titleEl.textContent = `🃏 คลังการ์ดทั้งหมด (${totalCards} แบบ)`;
       const grid = document.getElementById('cardGalleryGrid');
       grid.innerHTML = Object.keys(CARD_DB).map(cardId => `
-        <div class="flex flex-col items-center">
+        <button type="button" onclick="inspectCard('${cardId}'); closeCardGalleryModal();" onmouseenter="inspectCard('${cardId}')" class="flex flex-col items-center rounded-xl p-1 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400" title="เลือกเพื่อดูสกิลใน Inspector">
           ${renderCardHTML(cardId, { size: 'large' })}
-        </div>
+          <span class="mt-1 text-[10px] text-cyan-200">เลือกดูสกิลใน Inspector</span>
+        </button>
       `).join('');
       document.getElementById('cardGalleryModal').classList.remove('hidden');
     }
 
     function closeCardGalleryModal() {
       document.getElementById('cardGalleryModal').classList.add('hidden');
+      restoreMenuAfterFeatureClose();
     }
 
     function openDropViewer(side) {
@@ -3974,6 +4055,7 @@
 
     function closeRulesModal() {
       document.getElementById('rulesModal').classList.add('hidden');
+      restoreMenuAfterFeatureClose();
     }
 
     /* ==========================================================================
@@ -4077,6 +4159,7 @@
       saveAdminConfigToStorage();
       updateCardGalleryHeaderCount();
       document.getElementById('adminConsoleModal').classList.add('hidden');
+      restoreMenuAfterFeatureClose();
       renderAll();
       showToast('บันทึกการตั้งค่า Admin Console เรียบร้อย!');
     }
@@ -4475,6 +4558,7 @@
 
     function closeP2PLobbyModal() {
       document.getElementById('p2pLobbyModal').classList.add('hidden');
+      restoreMenuAfterFeatureClose();
     }
 
     function selectP2PRole(role) {
@@ -5094,12 +5178,27 @@ server.listen(PORT, '0.0.0.0', () => {
     }
 
     function hideMainMenu() { document.getElementById('mainMenuOverlay')?.classList.add('hidden'); }
+    function restoreMenuAfterFeatureClose() {
+      if (!returnToMenuAfterFeature) return;
+      returnToMenuAfterFeature = false;
+      document.getElementById('mainMenuOverlay')?.classList.remove('hidden');
+    }
     function menuStartAIGame() {
       if (p2pSession?.connected) { showToast('กรุณาออกจากห้องออนไลน์ก่อนเริ่มเกมกับ AI'); return; }
+      returnToMenuAfterFeature = false;
       hideMainMenu();
+      // Clear any feature/gameplay overlays before creating a fresh match.
+      ['deckBuilderModal','cardGalleryModal','cardSkillQuickModal','adminConsoleModal',
+       'rulesModal','p2pLobbyModal','dropViewerModal','mulliganModal','dressChoiceModal',
+       'akoChoiceModal','airiLookModal','deckSearchModal','leaderQuickActModal',
+       'toramaruInterruptModal','gameOverModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+      });
       startNewGame();
     }
     function menuOpenFeature(which) {
+      returnToMenuAfterFeature = true;
       hideMainMenu();
       if (which === 'online') openP2PLobbyModal();
       else if (which === 'deck') openDeckBuilder();
