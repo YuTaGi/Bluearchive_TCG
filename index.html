@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kivotos Tactical Card Game — Blue Archive Custom TCG</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Prompt:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -222,6 +223,9 @@
         linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
     }
+
+    /* Simplified PeerJS lobby replaces manual SDP/Answer exchange */
+    #p2pLobbyModal .self-host-legacy, #p2pLobbyModal #p2pHostPanel, #p2pLobbyModal #p2pJoinPanel { display:none !important; }
   </style>
 </head>
 <body class="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col tactical-grid">
@@ -869,7 +873,7 @@
               <h2 class="text-lg sm:text-xl font-bold text-white">เล่นกับเพื่อน & โฮสต์จากเครื่องตัวเอง</h2>
               <span id="p2pStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-semibold">OFFLINE (AI MODE)</span>
             </div>
-            <p class="text-xs text-slate-400">เชื่อมต่อตรงแบบ Peer-to-Peer (WebRTC) หรือรัน Relay Server บนคอมส่วนตัวเพื่อส่งรหัสห้องให้เพื่อน</p>
+            <p class="text-xs text-slate-400">ระบบห้องออนไลน์แบบรหัส 6 ตัว ไม่ต้องแลกเปลี่ยน Offer/Answer ด้วยตนเอง</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -885,8 +889,8 @@
       <div class="flex-1 overflow-y-auto py-4 space-y-4 text-xs sm:text-sm">
         <div class="rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-3 sm:p-4">
           <h3 class="font-bold text-emerald-200 text-sm">เล่นออนไลน์แบบง่าย — ทำตาม 3 ขั้นตอน</h3>
-          <ol class="list-decimal pl-5 mt-2 space-y-1 text-slate-200"><li>เลือกคนหนึ่งเป็น <b>Host</b> แล้วกด “สร้างรหัสเชิญ”</li><li>อีกคนเลือก <b>Join</b> วางรหัสเชิญ แล้วกด “สร้างรหัสตอบกลับ”</li><li>ส่งรหัสตอบกลับให้ Host วางในช่อง Answer แล้วกด “เชื่อมต่อ”</li></ol>
-          <p class="text-amber-200 mt-2">ทั้งสองคนต้องเปิดเกมในเบราว์เซอร์ที่รองรับ WebRTC และแลกเปลี่ยนรหัสผ่านแชตกันเอง หากเชื่อมต่อไม่ได้ อาจเป็นข้อจำกัดเครือข่าย/NAT ไม่ใช่ปัญหาการ์ด</p>
+          <ol class="list-decimal pl-5 mt-2 space-y-1 text-slate-200"><li>คนแรกเลือก <b>สร้างห้องใหม่</b> แล้วส่งรหัส 6 ตัวให้เพื่อน</li><li>เพื่อนเลือก <b>เข้าร่วมห้องเพื่อน</b> แล้วกรอกรหัสนั้น</li><li>รอระบบเชื่อมต่อ จากนั้นเริ่มเล่นได้เลย</li></ol>
+          <p class="text-amber-200 mt-2">ต้องใช้อินเทอร์เน็ตและโหลดบริการ PeerJS ได้ หากเครือข่ายบล็อกบริการหรือ WebRTC อาจเชื่อมต่อไม่สำเร็จ</p>
         </div>
         <!-- Mode Selector -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -900,8 +904,31 @@
           </button>
         </div>
 
-        <!-- Self-Host PC Config -->
-        <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3.5 space-y-2">
+        <div class="rounded-xl border border-cyan-400/30 bg-slate-900/80 p-4 space-y-4">
+          <div>
+            <h3 class="font-bold text-white text-sm">⚡ เข้าห้องด้วยรหัสห้อง (ไม่ต้องคัดลอก Offer/Answer)</h3>
+            <p class="text-xs text-slate-400 mt-1">ทั้งสองคนเปิดเกมแล้วใช้รหัสห้องเดียวกัน ระบบจะจัดการสัญญาณเชื่อมต่อให้โดยอัตโนมัติ</p>
+          </div>
+          <div id="p2pEasyHostPanel" class="space-y-3">
+            <button onclick="createEasyPeerRoom()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold text-sm">👑 สร้างห้องใหม่</button>
+            <div id="p2pEasyRoomResult" class="hidden rounded-xl bg-slate-950 border border-emerald-400/40 p-3 text-center">
+              <div class="text-xs text-slate-400">ส่งรหัสนี้ให้เพื่อน</div>
+              <div id="p2pEasyRoomCode" class="font-mono text-3xl tracking-[0.25em] text-emerald-300 font-bold my-2">------</div>
+              <button onclick="copyTextareaValue('p2pEasyRoomCodeCopy')" class="px-4 py-2 rounded-lg bg-slate-800 text-cyan-200 font-bold">📋 คัดลอกรหัสห้อง</button>
+              <textarea id="p2pEasyRoomCodeCopy" class="sr-only" readonly></textarea>
+              <p class="text-xs text-amber-200 mt-2">เปิดหน้านี้ค้างไว้ รอเพื่อนเข้าห้อง</p>
+            </div>
+          </div>
+          <div id="p2pEasyJoinPanel" class="hidden space-y-3">
+            <label class="block text-xs text-slate-300">รหัสห้องจากเพื่อน</label>
+            <input id="p2pEasyJoinCode" maxlength="6" autocomplete="off" placeholder="เช่น A7K2Q9" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-2xl tracking-[0.25em] uppercase text-cyan-200 focus:border-cyan-400 focus:outline-none" />
+            <button onclick="joinEasyPeerRoom()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold text-sm">🤝 เข้าร่วมห้อง</button>
+          </div>
+          <div id="p2pEasyConnectStatus" class="text-xs text-slate-300 text-center" role="status">เลือกสร้างห้องหรือเข้าร่วมห้องด้านบน</div>
+        </div>
+
+        <!-- Legacy Self-Host settings (hidden in simplified room-code mode) -->
+        <div class="hidden bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-cyan-300 text-xs uppercase tracking-wider">💻 ตั้งค่า Host จากเครื่องส่วนตัว (Self-Host PC)</span>
             <button onclick="downloadSelfHostServerScript()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 text-xs font-semibold transition">
@@ -4784,6 +4811,132 @@ server.listen(PORT, '0.0.0.0', () => {
         badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-semibold';
         btnLabel.textContent = 'เล่นกับเพื่อน';
         discBtn.classList.add('hidden');
+      }
+    }
+
+    // Easy online rooms via PeerJS: one short room code, no manual Offer/Answer.
+    p2pSession.peer = null;
+    p2pSession.peerConnection = null;
+    p2pSession.roomCode = '';
+
+    function setEasyP2PStatus(message, error = false) {
+      const el = document.getElementById('p2pEasyConnectStatus');
+      if (el) { el.textContent = message; el.className = 'text-xs text-center ' + (error ? 'text-rose-300' : 'text-emerald-200'); }
+    }
+
+    function selectP2PRole(role) {
+      p2pSession.role = role;
+      const hostBtn = document.getElementById('p2pModeHostBtn');
+      const joinBtn = document.getElementById('p2pModeJoinBtn');
+      const hostPanel = document.getElementById('p2pEasyHostPanel');
+      const joinPanel = document.getElementById('p2pEasyJoinPanel');
+      if (role === 'host') {
+        hostBtn.className = 'p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-400 text-left transition';
+        joinBtn.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400/60 text-left transition';
+        hostPanel.classList.remove('hidden'); joinPanel.classList.add('hidden');
+      } else {
+        joinBtn.className = 'p-3.5 rounded-xl bg-cyan-500/15 border-2 border-cyan-400 text-left transition';
+        hostBtn.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-emerald-400/60 text-left transition';
+        joinPanel.classList.remove('hidden'); hostPanel.classList.add('hidden');
+      }
+    }
+
+    function makeRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const bytes = new Uint8Array(6);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, b => chars[b % chars.length]).join('');
+    }
+
+    function createEasyPeerRoom() {
+      if (!window.Peer) { setEasyP2PStatus('โหลดระบบออนไลน์ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า', true); return; }
+      disconnectPeerOnly();
+      if (p2pSession.peer) { try { p2pSession.peer.destroy(); } catch(e) {} }
+      const code = makeRoomCode();
+      const peer = new Peer('schale-' + code.toLowerCase(), { host: '0.peerjs.com', port: 443, path: '/', secure: true, debug: 1 });
+      p2pSession.peer = peer;
+      p2pSession.role = 'host';
+      p2pSession.roomCode = code;
+      setEasyP2PStatus('กำลังสร้างห้องและเชื่อมต่อบริการสัญญาณ...');
+      peer.on('open', id => {
+        document.getElementById('p2pEasyRoomCode').textContent = code;
+        document.getElementById('p2pEasyRoomCodeCopy').value = code;
+        document.getElementById('p2pEasyRoomResult').classList.remove('hidden');
+        setEasyP2PStatus('สร้างห้องแล้ว รอเพื่อนเข้าร่วม');
+      });
+      peer.on('connection', conn => {
+        if (p2pSession.peerConnection) { try { conn.close(); } catch(e) {} return; }
+        p2pSession.peerConnection = conn;
+        attachPeerJSConnection(conn);
+      });
+      peer.on('error', err => {
+        const msg = err.type === 'unavailable-id' ? 'รหัสห้องชนกัน ลองสร้างห้องใหม่' : 'สร้างห้องไม่สำเร็จ (' + err.type + ') ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
+        setEasyP2PStatus(msg, true);
+      });
+    }
+
+    function joinEasyPeerRoom() {
+      if (!window.Peer) { setEasyP2PStatus('โหลดระบบออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้า', true); return; }
+      const code = (document.getElementById('p2pEasyJoinCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { setEasyP2PStatus('กรอกรหัสห้อง 6 ตัวอักษรให้ถูกต้อง', true); return; }
+      disconnectPeerOnly();
+      if (p2pSession.peer) { try { p2pSession.peer.destroy(); } catch(e) {} }
+      p2pSession.role = 'guest';
+      p2pSession.roomCode = code;
+      const peer = new Peer(undefined, { host: '0.peerjs.com', port: 443, path: '/', secure: true, debug: 1 });
+      p2pSession.peer = peer;
+      setEasyP2PStatus('กำลังค้นหาห้อง ' + code + ' ...');
+      peer.on('open', () => {
+        const conn = peer.connect('schale-' + code.toLowerCase(), { reliable: true });
+        p2pSession.peerConnection = conn;
+        attachPeerJSConnection(conn);
+        conn.on('error', () => setEasyP2PStatus('เชื่อมต่อไม่ได้ ตรวจรหัสห้องหรือให้ Host สร้างห้องค้างไว้', true));
+      });
+      peer.on('error', err => setEasyP2PStatus('เชื่อมต่อไม่สำเร็จ (' + err.type + ') ตรวจรหัสห้องและอินเทอร์เน็ต', true));
+    }
+
+    function attachPeerJSConnection(conn) {
+      p2pSession.channel = conn;
+      conn.on('open', () => {
+        p2pSession.connected = true;
+        setEasyP2PStatus('เชื่อมต่อสำเร็จ! กำลังเริ่มเกม...');
+        updateP2PStatusUI();
+        closeP2PLobbyModal();
+        showToast('เชื่อมต่อกับเพื่อนสำเร็จแล้ว!');
+        if (p2pSession.role === 'host') startNewGame();
+        else setTimeout(() => sendPeerMessage({ type: 'guest_ready' }), 100);
+      });
+      conn.on('data', data => {
+        try { handleIncomingPeerMessage(typeof data === 'string' ? JSON.parse(data) : data); }
+        catch (err) { console.warn('Invalid peer packet:', err); }
+      });
+      conn.on('close', () => {
+        p2pSession.connected = false; updateP2PStatusUI();
+        setEasyP2PStatus('การเชื่อมต่อถูกตัดแล้ว', true);
+        showToast('การเชื่อมต่อกับเพื่อนสิ้นสุดลง');
+      });
+      conn.on('error', err => setEasyP2PStatus('เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + (err.type || 'network'), true));
+    }
+
+    // Legacy buttons now guide users to the room-code workflow.
+    async function createHostInviteCode() { createEasyPeerRoom(); }
+    async function generateGuestAnswerCode() { joinEasyPeerRoom(); }
+    async function acceptGuestAnswerCode() { setEasyP2PStatus('ระบบใหม่ใช้รหัสห้องเท่านั้น ไม่ต้องใช้ Answer แล้ว'); }
+
+    function disconnectPeerOnly() {
+      if (p2pSession.channel) { try { p2pSession.channel.close(); } catch (e) {} p2pSession.channel = null; }
+      if (p2pSession.pc) { try { p2pSession.pc.close(); } catch (e) {} p2pSession.pc = null; }
+      if (p2pSession.peerConnection) { try { p2pSession.peerConnection.close(); } catch(e) {} p2pSession.peerConnection = null; }
+      if (p2pSession.peer) { try { p2pSession.peer.destroy(); } catch(e) {} p2pSession.peer = null; }
+      p2pSession.connected = false;
+    }
+
+    function sendPeerMessage(data) {
+      const channel = p2pSession.channel;
+      if (p2pSession.connected && channel) {
+        try {
+          if (typeof channel.send === 'function' && (channel.open === true || channel.readyState === 'open')) channel.send(data);
+        } catch (err) { console.warn('Peer send failed', err); }
       }
     }
 
