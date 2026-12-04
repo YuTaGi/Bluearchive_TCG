@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kivotos Tactical Card Game — Blue Archive Custom TCG</title>
@@ -37,7 +36,6 @@
     .font-oswald {
       font-family: 'Oswald', sans-serif;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -53,7 +51,6 @@
       background: #00d2ff;
     }
 
-    /* Authentic Custom Card Styling */
     .tcg-card {
       background-color: #e8e6df;
       border-radius: 10px;
@@ -108,7 +105,6 @@
         );
     }
 
-    /* Field Card States */
     .unit-rested {
       transform: rotate(10deg) scale(0.95);
       filter: brightness(0.8);
@@ -138,7 +134,6 @@
       50% { box-shadow: 0 0 0 5px #c084fc, 0 0 32px rgba(192, 132, 252, 1); }
     }
 
-    /* Auto-Deleting Battle Log Animations */
     @keyframes logSlideIn {
       0% { opacity: 0; transform: translateX(16px) scale(0.96); }
       100% { opacity: 1; transform: translateX(0) scale(1); }
@@ -155,7 +150,6 @@
       overflow: hidden;
     }
 
-    /* Floating Popup Animation */
     @keyframes floatUpFade {
       0% { opacity: 0; transform: translate(-50%, 10px) scale(0.75); }
       20% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
@@ -168,7 +162,6 @@
       z-index: 90;
     }
 
-    /* Tank Blast Shake */
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
       15% { transform: translate(-8px, 6px); }
@@ -181,7 +174,6 @@
       animation: screenShake 0.55s ease-in-out;
     }
 
-    /* [DRESS] Evolution Effect Animations */
     @keyframes dressFlashBurst {
       0% { opacity: 0; transform: scale(0.75); filter: brightness(2.2); }
       25% { opacity: 1; transform: scale(1.04); filter: brightness(1.3); }
@@ -207,7 +199,6 @@
       animation: dressCardElevate 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Card Stack Depth for On-Field Deck & Drop */
     .field-pile-stack {
       box-shadow:
         2px 2px 0 #1e293b,
@@ -217,95 +208,62 @@
         0 8px 16px rgba(0, 0, 0, 0.65);
     }
 
-    /* Tactical Grid Overlay */
     .tactical-grid {
       background-size: 36px 36px;
       background-image:
         linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
     }
+
+    /* Unified Centering for All Modals */
+    body [id$="Modal"].hidden { display: none !important; }
+    body [id$="Modal"]:not(.hidden) {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 1rem !important;
+      overflow: auto !important;
+      z-index: 9999 !important;
+    }
+    body [id$="Modal"]:not(.hidden) > div {
+      position: relative !important;
+      margin: auto !important;
+      max-height: calc(100dvh - 2rem) !important;
+      overflow: auto !important;
+    }
   </style>
-
-<style id="mulligan-modal-centering-fix">
-  /* Keep the opening-hand / card-change modal centered regardless of utility CSS order. */
-  #mulliganModal.hidden { display: none !important; }
-  #mulliganModal:not(.hidden) {
-    position: fixed !important; inset: 0 !important;
-    display: flex !important; flex-direction: row !important;
-    align-items: center !important; justify-content: center !important;
-    box-sizing: border-box !important; padding: 1rem !important;
-    overflow-y: auto !important; z-index: 9999 !important;
-  }
-  #mulliganModal > div {
-    position: relative !important; margin: auto !important;
-    width: min(100%, 48rem) !important; max-height: calc(100vh - 2rem) !important;
-    overflow-y: auto !important; box-sizing: border-box !important;
-  }
-</style>
-
-
-<style id="skill-modals-centering-fix">
-  /* Keep every skill/ability choice overlay centered in the viewport. */
-  #airiLookModal, #deckSearchModal, #akoChoiceModal, #leaderQuickActModal,
-  #toramaruInterruptModal, #dressChoiceModal, #cardSkillQuickModal {
-    box-sizing: border-box !important;
-  }
-  #airiLookModal:not(.hidden), #deckSearchModal:not(.hidden),
-  #akoChoiceModal:not(.hidden), #leaderQuickActModal:not(.hidden),
-  #toramaruInterruptModal:not(.hidden), #dressChoiceModal:not(.hidden),
-  #cardSkillQuickModal:not(.hidden) {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 1rem !important;
-    overflow-y: auto !important;
-    z-index: 9999 !important;
-  }
-  #airiLookModal.hidden, #deckSearchModal.hidden, #akoChoiceModal.hidden,
-  #leaderQuickActModal.hidden, #toramaruInterruptModal.hidden,
-  #dressChoiceModal.hidden, #cardSkillQuickModal.hidden {
-    display: none !important;
-  }
-  #airiLookModal:not(.hidden) > div, #deckSearchModal:not(.hidden) > div,
-  #akoChoiceModal:not(.hidden) > div, #leaderQuickActModal:not(.hidden) > div,
-  #toramaruInterruptModal:not(.hidden) > div, #dressChoiceModal:not(.hidden) > div,
-  #cardSkillQuickModal:not(.hidden) > div {
-    position: relative !important;
-    margin: auto !important;
-    max-height: calc(100vh - 2rem) !important;
-    overflow-y: auto !important;
-    box-sizing: border-box !important;
-  }
-</style>
-
 </head>
 <body class="min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col tactical-grid">
 
-
-  <!-- MAIN MENU: non-game features must not start an AI match -->
+  <!-- MAIN MENU: Balanced & Centered Layout -->
   <section id="mainMenuOverlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#07101d]/95 backdrop-blur-md overflow-y-auto">
     <div class="absolute inset-0 pointer-events-none opacity-50" style="background-image:linear-gradient(to right,rgba(0,210,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,210,255,.04) 1px,transparent 1px);background-size:36px 36px"></div>
-    <div class="relative w-full max-w-5xl grid md:grid-cols-[1.2fr_.8fr] gap-5 items-center py-6">
-      <div class="p-5 sm:p-8">
-        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200 mb-4">✦ KIVOTOS TACTICAL CARD GAME</div>
-        <h1 class="font-oswald text-5xl sm:text-7xl font-bold tracking-wide text-white leading-none">SCHALE<br><span class="text-cyan-300">CARD TACTICS</span></h1>
-        <p class="text-slate-300 mt-4 max-w-xl">วางแผนการเล่น จัดเด็ค และใช้ความสามารถของนักเรียนเพื่อเอาชนะคู่ต่อสู้</p>
-        <div class="mt-7 grid sm:grid-cols-2 gap-3">
-          <button onclick="menuStartAIGame()" class="rounded-xl p-4 text-left bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold shadow-lg hover:brightness-110"><span class="text-2xl block">⚔️</span><span class="text-lg">เริ่มเล่น</span><span class="block text-xs font-medium mt-1">ดวลกับ AI</span></button>
-          <button onclick="menuOpenFeature('online')" class="rounded-xl p-4 text-left bg-emerald-500/10 border border-emerald-400/50 text-emerald-100 hover:bg-emerald-500/20"><span class="text-2xl block">🌐</span><span class="text-lg font-bold">เล่นกับเพื่อน</span><span class="block text-xs text-slate-300 mt-1">สร้างห้องหรือเข้าร่วมห้อง</span></button>
-          <button onclick="menuOpenFeature('deck')" class="rounded-xl p-4 text-left bg-amber-500/10 border border-amber-400/40 text-amber-100 hover:bg-amber-500/20"><span class="text-2xl block">🗂️</span><span class="text-lg font-bold">จัดเด็ค</span><span class="block text-xs text-slate-300 mt-1">ปรับการ์ดก่อนเริ่มเกม</span></button>
-          <button onclick="menuOpenFeature('cards')" class="rounded-xl p-4 text-left bg-slate-800/80 border border-cyan-400/30 text-white hover:border-cyan-300"><span class="text-2xl block">🃏</span><span class="text-lg font-bold">คลังการ์ด / ดูสกิล</span><span class="block text-xs text-slate-300 mt-1">คลิกการ์ดเพื่ออ่านความสามารถ</span></button>
-          <button onclick="menuOpenFeature('rules')" class="rounded-xl p-3 text-left bg-slate-900 border border-slate-700 text-slate-200 hover:border-cyan-400">📘 กติกาเกม</button>
-          <button onclick="menuOpenFeature('admin')" class="rounded-xl p-3 text-left bg-slate-900 border border-purple-400/30 text-purple-200 hover:border-purple-300">🛠️ Admin Console</button>
+    <div class="relative w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto py-4">
+      <div class="md:col-span-7 p-4 sm:p-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200 mb-3">✦ KIVOTOS TACTICAL CARD GAME</div>
+        <h1 class="font-oswald text-4xl sm:text-6xl font-bold tracking-wide text-white leading-none">SCHALE<br><span class="text-cyan-300">CARD TACTICS</span></h1>
+        <p class="text-slate-300 text-sm mt-3 max-w-md">วางแผนการเล่น จัดเด็ค และใช้ความสามารถของนักเรียนเพื่อเอาชนะคู่ต่อสู้</p>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="menuStartAIGame()" class="rounded-xl p-3.5 text-left bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold shadow-lg hover:brightness-110 transition"><span class="text-xl block">⚔️</span><span class="text-base">เริ่มเล่น</span><span class="block text-xs font-medium mt-0.5">ดวลกับ AI</span></button>
+          <button onclick="menuOpenFeature('online')" class="rounded-xl p-3.5 text-left bg-emerald-500/10 border border-emerald-400/50 text-emerald-100 hover:bg-emerald-500/20 transition"><span class="text-xl block">🌐</span><span class="text-base font-bold">เล่นกับเพื่อน</span><span class="block text-xs text-slate-300 mt-0.5">สร้างห้องหรือเข้าร่วมห้อง</span></button>
+          <button onclick="menuOpenFeature('deck')" class="rounded-xl p-3.5 text-left bg-amber-500/10 border border-amber-400/40 text-amber-100 hover:bg-amber-500/20 transition"><span class="text-xl block">🗂️</span><span class="text-base font-bold">จัดเด็ค</span><span class="block text-xs text-slate-300 mt-0.5">ปรับการ์ดก่อนเริ่มเกม</span></button>
+          <button onclick="menuOpenFeature('cards')" class="rounded-xl p-3.5 text-left bg-slate-800/80 border border-cyan-400/30 text-white hover:border-cyan-300 transition"><span class="text-xl block">🃏</span><span class="text-base font-bold">คลังการ์ด / ดูสกิล</span><span class="block text-xs text-slate-300 mt-0.5">คลิกการ์ดเพื่ออ่านความสามารถ</span></button>
+          <button onclick="menuOpenFeature('rules')" class="rounded-xl p-2.5 text-left bg-slate-900 border border-slate-700 text-slate-200 hover:border-cyan-400 text-sm transition">📘 กติกาเกม</button>
+          <button onclick="menuOpenFeature('admin')" class="rounded-xl p-2.5 text-left bg-slate-900 border border-purple-400/30 text-purple-200 hover:border-purple-300 text-sm transition">🛠️ Admin Console</button>
         </div>
-        <p class="text-[11px] text-slate-500 mt-5">เกมกับ AI จะเริ่มเฉพาะเมื่อกด “เริ่มเล่น” เท่านั้น</p>
+        <p class="text-[11px] text-slate-500 mt-4">เกมกับ AI จะเริ่มเฉพาะเมื่อกด “เริ่มเล่น” เท่านั้น</p>
       </div>
-      <div class="hidden md:flex min-h-[420px] rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/10 via-[#101a2b] to-blue-900/30 items-center justify-center relative overflow-hidden"><div class="text-center"><div class="text-8xl">◉</div><div class="font-oswald text-3xl tracking-[.25em] text-cyan-200 mt-3">TACTICAL<br>DEPLOYMENT</div><div class="text-xs text-slate-400 mt-3">SCHALE SYSTEM</div></div></div>
+      <div class="hidden md:flex md:col-span-5 aspect-[4/5] max-h-[380px] w-full max-w-[300px] mx-auto rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/10 via-[#101a2b] to-blue-900/30 items-center justify-center relative overflow-hidden shadow-2xl">
+        <div class="text-center px-4">
+          <div class="text-7xl text-cyan-300">◉</div>
+          <div class="font-oswald text-2xl tracking-[.22em] text-cyan-200 mt-3 leading-snug">TACTICAL<br>DEPLOYMENT</div>
+          <div class="text-[11px] text-slate-400 mt-2 tracking-widest">SCHALE SYSTEM</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -313,7 +271,6 @@
   <header class="w-full shrink-0 bg-[#0a111e]/95 border-b border-cyan-500/30 px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 backdrop-blur-md">
     <div class="flex items-center gap-2.5">
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 border border-cyan-200/40">
-        <!-- Halo Emblem SVG -->
         <svg viewBox="0 0 36 36" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4">
           <ellipse cx="18" cy="18" rx="13" ry="5.5" transform="rotate(-18 18 18)" />
           <circle cx="18" cy="18" r="3" fill="currentColor" />
@@ -329,7 +286,6 @@
       </div>
     </div>
 
-    <!-- Header Action Controls -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
       <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1 text-xs">
         <span class="text-slate-400 mr-1.5 hidden md:inline">ระดับ AI:</span>
@@ -372,10 +328,7 @@
 
   <!-- MAIN GAME ARENA -->
   <main id="gameArena" class="flex-1 min-h-0 max-w-7xl w-full mx-auto px-2 sm:px-4 py-1.5 sm:py-2 flex flex-col lg:flex-row gap-2.5 lg:overflow-hidden">
-
-    <!-- LEFT / CENTER BATTLEFIELD -->
     <div class="flex-1 flex flex-col justify-between gap-1.5 min-w-0 min-h-0">
-
       <!-- OPPONENT STATUS & HAND BAR -->
       <section class="shrink-0 bg-[#0e1726]/90 border border-rose-500/30 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 shadow-lg">
         <div class="flex items-center gap-2.5">
@@ -387,24 +340,19 @@
               <span class="font-bold text-xs sm:text-sm text-rose-200">Pandemonium Tactician (AI)</span>
               <span id="aiDebuffBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-200 border border-purple-400/40 font-semibold"></span>
             </div>
-            <!-- AI Hand Backs -->
             <div class="flex items-center gap-1 mt-0.5" id="aiHandContainer"></div>
           </div>
         </div>
 
-        <!-- Opponent Stats -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Life -->
           <div class="bg-slate-950/80 border border-rose-500/40 rounded-lg px-2 py-0.5 text-center">
             <div class="text-[9px] text-rose-300 uppercase tracking-wider">LIFE</div>
             <div id="aiLifeDisplay" class="font-oswald text-sm sm:text-base font-bold text-rose-400 leading-tight">❤️❤️❤️❤️❤️</div>
           </div>
-          <!-- Gauge -->
           <div class="bg-slate-950/80 border border-cyan-500/40 rounded-lg px-2.5 py-0.5 text-center">
             <div class="text-[9px] text-cyan-300 uppercase tracking-wider">GAUGE (<span id="aiGaugeRateHint">+2/เทิร์น</span>)</div>
             <div class="font-oswald text-sm sm:text-base font-bold text-cyan-300 leading-tight"><span id="aiGaugeText">2</span><span class="text-xs text-slate-500">/10</span></div>
           </div>
-          <!-- Deck & Drop -->
           <div class="flex gap-1.5 text-xs">
             <div class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-center">
               <div class="text-[9px] text-slate-400">กองการ์ด</div>
@@ -418,21 +366,16 @@
         </div>
       </section>
 
-      <!-- BATTLEFIELD BOARD (LEADER + 3 UNIT ZONES + DECK & DROP ON FIELD) -->
+      <!-- BATTLEFIELD BOARD -->
       <section class="flex-1 min-h-0 bg-gradient-to-b from-[#0b1424]/95 via-[#0d192e]/90 to-[#0b1424]/95 border border-cyan-500/30 rounded-2xl p-2 sm:px-3 sm:py-2 flex flex-col justify-between gap-1.5 relative shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-
-        <!-- OPPONENT FIELD ROW (LEADER | 3 UNITS | DECK & DROP) -->
         <div class="flex-1 min-h-0 flex flex-col">
           <div class="flex items-center justify-between mb-1 px-1 shrink-0">
             <span class="text-[10px] font-semibold text-rose-300/80 uppercase tracking-wider">สนามฝั่งตรงข้าม (Opponent Field)</span>
             <span id="aiFieldHint" class="text-[10px] text-rose-300 font-medium"></span>
           </div>
-          <div id="aiFieldZones" class="flex-1 min-h-0 grid grid-cols-5 gap-1.5 sm:gap-2.5 max-w-4xl w-full mx-auto items-center">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="aiFieldZones" class="flex-1 min-h-0 grid grid-cols-5 gap-1.5 sm:gap-2.5 max-w-4xl w-full mx-auto items-center"></div>
         </div>
 
-        <!-- CENTER PHASE & ACTION BANNER -->
         <div class="shrink-0 bg-gradient-to-r from-slate-900/95 via-[#10233c]/95 to-slate-900/95 border-y border-cyan-400/40 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 shadow-lg">
           <div class="flex items-center gap-2">
             <span id="turnIndicatorBadge" class="px-2 py-0.5 rounded-md font-oswald text-xs tracking-wider uppercase font-bold bg-cyan-500 text-slate-950">
@@ -445,7 +388,6 @@
             </div>
           </div>
 
-          <!-- Dynamic Action Guidance & Phase Buttons -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="actionPromptText" class="text-[11px] text-amber-200 font-medium">เลือกการ์ดบนมือเพื่อลงสนาม หรือร่ายเวท</span>
             <button id="cancelSelectionBtn" onclick="cancelSelection()" class="hidden px-2 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-semibold transition">
@@ -457,22 +399,18 @@
           </div>
         </div>
 
-        <!-- PLAYER FIELD ROW (LEADER | 3 UNITS | DECK & DROP) -->
         <div class="flex-1 min-h-0 flex flex-col">
           <div class="flex items-center justify-between mb-1 px-1 shrink-0">
             <span class="text-[10px] font-semibold text-cyan-300/80 uppercase tracking-wider">สนามของคุณ (Your Field)</span>
             <span id="playerFieldHint" class="text-[10px] text-cyan-300 font-medium"></span>
           </div>
-          <div id="playerFieldZones" class="flex-1 min-h-0 grid grid-cols-5 gap-1.5 sm:gap-2.5 max-w-4xl w-full mx-auto items-center">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="playerFieldZones" class="flex-1 min-h-0 grid grid-cols-5 gap-1.5 sm:gap-2.5 max-w-4xl w-full mx-auto items-center"></div>
         </div>
       </section>
 
       <!-- PLAYER STATUS & HAND AREA -->
       <section class="shrink-0 bg-[#0e1726]/95 border border-cyan-500/40 rounded-xl px-3 py-1.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1 pb-1 border-b border-slate-800">
-          <!-- Player Life & Gauge -->
           <div class="flex items-center gap-2.5 sm:gap-3">
             <div class="bg-slate-950/90 border border-emerald-500/40 rounded-lg px-2 py-0.5">
               <div class="text-[9px] text-emerald-300 uppercase tracking-wider">YOUR LIFE</div>
@@ -492,7 +430,6 @@
             </div>
           </div>
 
-          <!-- Deck, Drop & Hand Counter -->
           <div class="flex items-center gap-1.5 text-xs">
             <div class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-center">
               <div class="text-[9px] text-slate-400">บนมือ</div>
@@ -509,27 +446,20 @@
           </div>
         </div>
 
-        <!-- PLAYER HAND CARDS -->
-        <div id="playerHandContainer" class="flex items-end justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-0.5 pt-2.5 px-1 min-h-[150px] xl:min-h-[164px]">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="playerHandContainer" class="flex items-end justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-0.5 pt-2.5 px-1 min-h-[150px] xl:min-h-[164px]"></div>
       </section>
     </div>
 
     <!-- RIGHT SIDEBAR: CARD INSPECTOR & AUTO-CLEARING BATTLE LOG -->
     <aside class="w-full lg:w-72 xl:w-80 flex flex-col gap-2 shrink-0 min-h-0">
-      <!-- Live Card Inspector -->
       <div class="shrink-0 bg-[#0e1726]/95 border border-cyan-500/30 rounded-xl p-2.5 shadow-lg">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">🔍 ข้อมูลการ์ด (Inspector)</span>
           <span class="text-[10px] text-slate-400">แตะ/ชี้ที่การ์ดเพื่อดู</span>
         </div>
-        <div id="cardInspectorContent" class="flex flex-col items-center">
-          <!-- Default Inspector Card -->
-        </div>
+        <div id="cardInspectorContent" class="flex flex-col items-center"></div>
       </div>
 
-      <!-- Continuously Auto-Deleting Battle Log -->
       <div class="flex-1 min-h-0 bg-[#0e1726]/95 border border-cyan-500/30 rounded-xl p-2.5 flex flex-col shadow-lg">
         <div class="shrink-0 flex items-center justify-between mb-1.5 pb-1 border-b border-slate-800">
           <span class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
@@ -538,9 +468,7 @@
           </span>
           <span class="text-[10px] text-cyan-300/80">ลบอัตโนมัติ (สูงสุด 4)</span>
         </div>
-        <div id="battleLogContainer" class="flex-1 min-h-0 space-y-1 text-xs overflow-hidden">
-          <!-- Auto-expiring logs injected here -->
-        </div>
+        <div id="battleLogContainer" class="flex-1 min-h-0 space-y-1 text-xs overflow-hidden"></div>
       </div>
     </aside>
   </main>
@@ -579,7 +507,7 @@
     </div>
   </div>
 
-  <!-- 2.5 DECK SEARCH MODAL (HOSHINO -> YUME / IROHA PIRATE -> COST <= 2) -->
+  <!-- 2.5 DECK SEARCH MODAL -->
   <div id="deckSearchModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-[#0f192b] border-2 border-cyan-400 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col p-5 shadow-2xl">
       <div class="flex items-center justify-between pb-2 border-b border-slate-700">
@@ -596,7 +524,7 @@
     </div>
   </div>
 
-  <!-- 2.6 AKO [เมื่อลง] CHOICE MODAL (+2000 OR -2000 POWER) -->
+  <!-- 2.6 AKO CHOICE MODAL -->
   <div id="akoChoiceModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-[#0f192b] border-2 border-cyan-400 rounded-2xl max-w-md w-full p-5 text-center shadow-2xl">
       <span class="px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase">📋 AKO — [เมื่อลง]</span>
@@ -700,7 +628,7 @@
     </div>
   </div>
 
-  <!-- 5. DECK BUILDER MODAL (WITH CUSTOM IMAGE UPLOAD FALLBACK) -->
+  <!-- 5. DECK BUILDER MODAL -->
   <div id="deckBuilderModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5">
     <div class="bg-[#0f192b] border-2 border-amber-400/60 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">
@@ -723,9 +651,6 @@
           </button>
         </div>
       </div>
-      <div class="mt-2 bg-slate-900/80 border border-cyan-500/30 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span class="text-cyan-200">🖼️ <strong>อัปโหลดรูปการ์ดสำรอง / Custom Card Images:</strong> หากเปิดไฟล์ HTML เดี่ยวและรูปต้นฉบับไม่แสดง สามารถเลือกไฟล์รูปการ์ดทั้ง 5 ใบจากเครื่องได้ทันที</span>
-      </div>
       <div id="deckBuilderGrid" class="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 py-4"></div>
     </div>
   </div>
@@ -736,7 +661,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-slate-700">
         <div>
           <h2 id="cardGalleryTitle" class="text-xl font-bold text-white">🃏 คลังการ์ดทั้งหมด (9 แบบ)</h2>
-          <p class="text-xs text-slate-300">รายละเอียดค่าพลัง คอสต์ ประเภท และความสามารถฉบับสมบูรณ์</p>
+          <p class="text-xs text-slate-300">คลิกที่การ์ดเพื่อดูรายละเอียดสกิลในช่อง Inspector หรือดูตัวอย่างฉบับเต็ม</p>
         </div>
         <button onclick="closeCardGalleryModal()" class="px-4 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs">
           ปิดหน้าต่าง
@@ -761,10 +686,9 @@
     </div>
   </div>
 
-  <!-- 6.5 ADMIN CONSOLE MODAL (IMAGES, SOUND EFFECTS & NEW CARD CREATOR) -->
+  <!-- 6.5 ADMIN CONSOLE MODAL -->
   <div id="adminConsoleModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
     <div class="bg-[#0d1626] border-2 border-purple-400/70 rounded-2xl max-w-6xl w-full max-h-[94vh] flex flex-col p-4 sm:p-5 shadow-2xl shadow-purple-500/20">
-      <!-- Admin Header -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/90">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-white font-bold text-lg shadow">
@@ -793,7 +717,6 @@
         </div>
       </div>
 
-      <!-- Admin Navigation Tabs -->
       <div class="flex gap-1.5 pt-3 pb-2 border-b border-slate-800 overflow-x-auto shrink-0">
         <button id="adminTabBtn-images" onclick="switchAdminTab('images')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition whitespace-nowrap">
           🖼️ 1. ใส่รูปการ์ดจริง (Card Artworks)
@@ -806,7 +729,6 @@
         </button>
       </div>
 
-      <!-- TAB 1: REAL CARD ARTWORK UPLOADER -->
       <div id="adminPanel-images" class="flex-1 overflow-y-auto py-3 space-y-3">
         <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-slate-200">
@@ -826,7 +748,6 @@
         <div id="adminImageManagerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- TAB 2: SOUND EFFECT STUDIO -->
       <div id="adminPanel-sounds" class="hidden flex-1 overflow-y-auto py-3 space-y-3">
         <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-slate-200">
@@ -840,7 +761,6 @@
         <div id="adminSoundManagerList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- TAB 3: NEW CARD CREATOR -->
       <div id="adminPanel-cards" class="hidden flex-1 overflow-y-auto py-3">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <div class="lg:col-span-2 bg-slate-900/90 border border-slate-700 rounded-xl p-3 space-y-2.5 text-xs">
@@ -921,9 +841,10 @@
       </div>
     </div>
   </div>
+
   <!-- 6.8 FRIEND PLAY & SELF-HOST P2P LOBBY MODAL -->
-  <div id="p2pLobbyModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-[#0d1626] border-2 border-emerald-400/70 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl shadow-emerald-500/20">
+  <div id="p2pLobbyModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0d1626] border-2 border-emerald-400/70 rounded-2xl w-full max-w-xl mx-auto flex flex-col p-4 sm:p-5 shadow-2xl shadow-emerald-500/20">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/90">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-bold text-lg shadow">
@@ -931,128 +852,39 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-lg sm:text-xl font-bold text-white">เล่นกับเพื่อนด้วยรหัส 6 หลัก</h2>
+              <h2 class="text-base sm:text-lg font-bold text-white">เล่นกับเพื่อนด้วยรหัส 6 หลัก</h2>
               <span id="p2pStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-semibold">OFFLINE (AI MODE)</span>
             </div>
-            <p class="text-xs text-slate-400">เชื่อมต่อตรงแบบ Peer-to-Peer (WebRTC) หรือรัน Relay Server บนคอมส่วนตัวเพื่อส่งรหัสห้องให้เพื่อน</p>
+            <p class="text-[11px] text-slate-400">เชื่อมต่อตรงแบบ Peer-to-Peer เพื่อส่งรหัสห้องให้เพื่อน</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <button id="p2pDisconnectBtn" onclick="disconnectP2PSession()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-bold transition">
             ตัดการเชื่อมต่อ
           </button>
-          <button onclick="closeP2PLobbyModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-600 transition">
+          <button onclick="closeP2PLobbyModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-600 transition">
             ปิดหน้าต่าง
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto py-4 space-y-4 text-xs sm:text-sm">
-        <div class="bg-slate-900 border border-cyan-400/40 rounded-xl p-4 space-y-3">
-          <h3 class="text-cyan-200 font-bold">เล่นออนไลน์ด้วยรหัสห้อง 6 ตัว</h3>
+      <div class="pt-3.5 space-y-3 text-xs sm:text-sm">
+        <div class="bg-slate-900/90 border border-cyan-400/40 rounded-xl p-3.5 space-y-3">
+          <h3 class="text-cyan-200 font-bold text-sm">เล่นออนไลน์ด้วยรหัสห้อง 6 ตัว</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-slate-950/80 rounded-lg p-3 space-y-2 border border-emerald-500/30">
-              <p class="text-emerald-300 font-bold text-sm">สร้างห้อง (Host)</p>
-              <button onclick="createSixDigitRoom()" class="w-full px-3 py-2 rounded-lg bg-emerald-400 text-slate-950 font-bold text-sm">สร้างรหัสห้อง</button>
-              <div id="sixDigitRoomCode" class="text-center text-2xl tracking-[0.35em] font-oswald font-bold text-emerald-200 min-h-8">------</div>
-              <button onclick="copySixDigitRoomCode()" class="w-full px-3 py-2 rounded-lg bg-slate-800 text-cyan-200 text-xs border border-slate-600">คัดลอกรหัส</button>
+            <div class="bg-slate-950/80 rounded-xl p-3 flex flex-col justify-between gap-2 border border-emerald-500/30">
+              <p class="text-emerald-300 font-bold text-xs sm:text-sm">สร้างห้อง (Host)</p>
+              <button onclick="createSixDigitRoom()" class="w-full px-3 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition">สร้างรหัสห้อง</button>
+              <div id="sixDigitRoomCode" class="text-center text-2xl tracking-[0.35em] font-oswald font-bold text-emerald-200 py-1 bg-slate-900/70 rounded-lg border border-slate-800">------</div>
+              <button onclick="copySixDigitRoomCode()" class="w-full px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 text-xs border border-slate-600 transition">คัดลอกรหัส</button>
             </div>
-            <div class="bg-slate-950/80 rounded-lg p-3 space-y-2 border border-cyan-500/30">
-              <p class="text-cyan-300 font-bold text-sm">เข้าห้อง (Join)</p>
-              <input id="sixDigitJoinCode" maxlength="6" autocomplete="off" placeholder="กรอกรหัส 6 ตัว" class="w-full uppercase tracking-[0.25em] text-center px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)" />
-              <button onclick="joinSixDigitRoom()" class="w-full px-3 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm">เข้าร่วมห้อง</button>
-            </div>
-          </div>
-          <p id="sixDigitRoomStatus" class="text-xs text-slate-400">ต้องใช้อินเทอร์เน็ตและบริการ PeerJS สาธารณะ</p>
-        </div>
-        <!-- Legacy manual WebRTC controls are intentionally hidden; online uses 6-character codes only. -->
-        <div class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="p2pModeHostBtn" onclick="selectP2PRole('host')" class="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-400 text-left transition">
-            <div class="font-bold text-emerald-300 text-sm">👑 สร้างห้อง (Host เกมจากคอมคุณ)</div>
-            <p class="text-xs text-slate-300 mt-1">สร้างรหัสเชิญส่งให้เพื่อนเข้าห้อง คุณจะเป็นผู้ถือสถานะหลักของเกม</p>
-          </button>
-          <button id="p2pModeJoinBtn" onclick="selectP2PRole('guest')" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400/60 text-left transition">
-            <div class="font-bold text-cyan-300 text-sm">🤝 เข้าร่วมห้องเพื่อน (Join Game)</div>
-            <p class="text-xs text-slate-300 mt-1">นำรหัสเชิญที่เพื่อนส่งมาวางเพื่อเชื่อมต่อและเริ่มดวลกันได้ทันที</p>
-          </button>
-        </div>
-
-        <!-- Self-Host PC Config -->
-        <div class="hidden bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3.5 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-cyan-300 text-xs uppercase tracking-wider">💻 ตั้งค่า Host จากเครื่องส่วนตัว (Self-Host PC)</span>
-            <button onclick="downloadSelfHostServerScript()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 text-xs font-semibold transition">
-              ⬇️ ดาวน์โหลดสคริปต์ Local Host (Node.js)
-            </button>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            เล่นผ่านอินเทอร์เน็ตได้ทันทีโดยไม่ต้องตั้งค่าเร้าเตอร์ (ใช้ STUN ฟรีผ่าน WebRTC) หรือหากต้องการรัน Signaling/Host Server บนเครื่องตัวเองด้วย Node.js ให้ดาวน์โหลดสคริปต์แล้วรัน <code class="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300">node schale-host.js</code> แล้วใส่ WebSocket URL ด้านล่าง
-          </p>
-          <div class="flex flex-col sm:flex-row gap-2 pt-1">
-            <input id="p2pRelayUrlInput" type="text" placeholder="ปล่อยว่างเพื่อใช้ WebRTC STUN อัตโนมัติ หรือใส่ ws://localhost:8787"
-              class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none" />
-            <button onclick="saveP2PRelayUrl()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-600">
-              บันทึก URL
-            </button>
-          </div>
-        </div>
-
-        <!-- HOST PANEL -->
-        <div id="p2pHostPanel" class="hidden bg-slate-900/95 border border-emerald-500/35 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-emerald-300">👑 ขั้นตอนการสร้างห้อง (Host)</h3>
-            <button onclick="createHostInviteCode()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-bold text-xs shadow">
-              ✨ สร้างรหัสเชิญ (Generate Offer)
-            </button>
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">1. คัดลอกรหัสเชิญนี้ส่งให้เพื่อน:</label>
-            <div class="flex gap-2">
-              <textarea id="p2pHostOfferOutput" rows="2" readonly placeholder="กด 'สร้างรหัสเชิญ' เพื่อสร้างรหัส..."
-                class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-mono text-emerald-200 focus:outline-none"></textarea>
-              <button onclick="copyTextareaValue('p2pHostOfferOutput')" class="px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-300 border border-slate-600 shrink-0">
-                📋 คัดลอก
-              </button>
+            <div class="bg-slate-950/80 rounded-xl p-3 flex flex-col justify-between gap-2 border border-cyan-500/30">
+              <p class="text-cyan-300 font-bold text-xs sm:text-sm">เข้าห้อง (Join)</p>
+              <input id="sixDigitJoinCode" maxlength="6" autocomplete="off" placeholder="กรอกรหัส 6 ตัว" class="w-full uppercase tracking-[0.25em] text-center px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold text-base focus:border-cyan-400 focus:outline-none" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)" />
+              <button onclick="joinSixDigitRoom()" class="w-full px-3 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition">เข้าร่วมห้อง</button>
             </div>
           </div>
-
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">2. นำ "รหัสตอบกลับ (Answer)" ที่เพื่อนส่งกลับมาวางที่นี่เพื่อเริ่มเกม:</label>
-            <div class="flex gap-2">
-              <textarea id="p2pHostAnswerInput" rows="2" placeholder="วางรหัส Answer จากเพื่อนที่นี่..."
-                class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-mono text-amber-200 focus:border-emerald-400 focus:outline-none"></textarea>
-              <button onclick="acceptGuestAnswerCode()" class="px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0">
-                🔗 เชื่อมต่อ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- GUEST / JOIN PANEL -->
-        <div id="p2pJoinPanel" class="hidden bg-slate-900/95 border border-cyan-500/35 rounded-xl p-4 space-y-3">
-          <h3 class="font-bold text-cyan-300">🤝 ขั้นตอนการเข้าร่วมห้องเพื่อน (Guest)</h3>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">1. วาง "รหัสเชิญ (Offer)" ที่เพื่อน (Host) ส่งมาให้:</label>
-            <div class="flex gap-2">
-              <textarea id="p2pGuestOfferInput" rows="2" placeholder="วางรหัส Offer จาก Host ที่นี่..."
-                class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-mono text-cyan-200 focus:border-cyan-400 focus:outline-none"></textarea>
-              <button onclick="generateGuestAnswerCode()" class="px-4 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-xs shrink-0">
-                🎫 สร้างรหัสตอบกลับ
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">2. คัดลอก "รหัสตอบกลับ (Answer)" นี้ส่งกลับให้เพื่อน (Host):</label>
-            <div class="flex gap-2">
-              <textarea id="p2pGuestAnswerOutput" rows="2" readonly placeholder="รหัสตอบกลับจะปรากฏที่นี่หลังกด 'สร้างรหัสตอบกลับ'..."
-                class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-mono text-amber-200 focus:outline-none"></textarea>
-              <button onclick="copyTextareaValue('p2pGuestAnswerOutput')" class="px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-300 border border-slate-600 shrink-0">
-                📋 คัดลอก
-              </button>
-            </div>
-          </div>
+          <p id="sixDigitRoomStatus" class="text-[11px] text-slate-400">ต้องใช้อินเทอร์เน็ตและบริการ PeerJS สาธารณะ</p>
         </div>
       </div>
     </div>
@@ -1086,8 +918,7 @@
         <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700">
           <h4 class="font-bold text-cyan-300 mb-1">2. กฎการเพิ่มขึ้นของเกจ (Gauge Progression)</h4>
           <p>• <strong>เทิร์นที่ 1–2 ของทั้ง 2 ฝ่าย:</strong> เกจเพิ่มขึ้นทีละ <strong>+2 เกจ</strong></p>
-          <p>• <strong>เทิร์นที่ 3–4 ของทั้ง 2 ฝ่าย:</strong> เกจเพิ่มขึ้นทีละ <strong>+4 เกจ</strong></p>
-          <p>• <strong>เทิร์นที่ 5 ขึ้นไปของทั้ง 2 ฝ่าย:</strong> เกจเพิ่มขึ้นทีละ <strong>+4 เกจ</strong> (สูงสุด 10 เกจ • ไม่มีระบบชาร์จเกจ)</p>
+          <p>• <strong>เทิร์นที่ 3 ขึ้นไปของทั้ง 2 ฝ่าย:</strong> เกจเพิ่มขึ้นทีละ <strong>+4 เกจ</strong> (สูงสุด 10 เกจ • ไม่มีระบบชาร์จเกจ)</p>
         </div>
         <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700">
           <h4 class="font-bold text-cyan-300 mb-1">3. ความสามารถพิเศษ [Soul] และ [Blocker]</h4>
@@ -1121,7 +952,7 @@
     </div>
   </div>
 
-  <!-- 9. GAME OVER MODAL -->
+  <!-- 10. GAME OVER MODAL -->
   <div id="gameOverModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
     <div class="bg-[#0f192b] border-2 border-cyan-400 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
       <div id="gameOverEmoji" class="text-5xl mb-3">🏆</div>
@@ -1282,9 +1113,6 @@
       return customCardImages[cardId] || CARD_DB[cardId]?.imageFile || '';
     }
 
-    /**
-     * Clean tactical emblem placeholder (no generated character art) when no real card image is loaded.
-     */
     function getCardArtworkSVG(cardId) {
       const card = CARD_DB[cardId] || { type: 'NORMAL', name: 'CARD' };
       const accentMap = {
@@ -1312,14 +1140,11 @@
       `;
     }
 
-    /**
-     * Renders the authentic Blue Archive custom card frame + clean emblem or uploaded/local image overlay.
-     */
     function renderCardHTML(cardId, options = {}) {
       const card = options.previewCard || CARD_DB[cardId];
       if (!card) return '';
       const {
-        size = 'hand', // 'mini' | 'hand' | 'field' | 'large' | 'leader'
+        size = 'hand',
         effectiveCost = card.cost,
         effectivePower = card.power,
         isRested = false,
@@ -1355,7 +1180,6 @@
       const keywords = card.keywords || [];
       const hasSoulStack = soulCards && soulCards.length > 0;
 
-      // Proportional typography sizing for each card scale
       const costBoxClass = isLarge
         ? 'w-9 h-9 text-xl border-[2px]'
         : isMini
@@ -1388,8 +1212,6 @@
           ? 'text-[5.5px] leading-tight line-clamp-2'
           : 'text-[6px] sm:text-[6.5px] leading-tight line-clamp-3';
 
-      // Some custom/admin cards may omit effectText; never let card rendering
-      // throw here, because inspectCard() runs before the hand-card click logic.
       const formattedEffects = String(card.effectText || 'ไม่มีข้อความความสามารถ')
         .split('\n')
         .map(line => `<p>${escapeHtml(line)}</p>`)
@@ -1409,20 +1231,14 @@
           ` : ''}
           <div class="tcg-card ${sizeClasses} ${isRested ? 'unit-rested' : ''} ${isDressed ? 'unit-dress-aura' : ''} ${justDressed ? 'dress-summon-card-anim' : ''} ${extraClasses}">
             <div class="tcg-card-inner">
-
-              <!-- TOP 64%: CLEAN FRAME OR UPLOADED ARTWORK + COST CIRCLE + POWER & TYPE RIBBONS -->
               <div class="relative w-full h-[64%] overflow-hidden bg-slate-900">
                 ${getCardArtworkSVG(cardId)}
-
-                <!-- Top-Left Cost Circle -->
                 <div class="absolute top-1.5 left-1.5 ${costBoxClass} rounded-full ${costModified ? 'bg-emerald-500 border-white text-slate-950 shadow-[0_0_12px_#10b981]' : 'bg-[#0b1118] border-[#00d2ff] text-white'} flex items-center justify-center shadow-md z-10">
                   <span class="font-oswald font-bold leading-none">${effectiveCost}</span>
                 </div>
 
-                <!-- Top-Right Power & Type Ribbons -->
                 <div class="absolute top-1.5 right-0 flex flex-col items-end z-10">
                   <div class="ba-power-ribbon ${powerRibbonClass} ${powerModified ? (effectivePower < card.power ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-slate-950') : 'bg-[#00d2ff] text-[#0b1118]'} flex items-center justify-end shadow-md">
-                    <!-- Bullet Icon SVG -->
                     <svg viewBox="0 0 24 24" class="${bulletSizeClass} shrink-0" fill="currentColor">
                       <path d="M17.5 3.5c1.5 1.5 2.5 3.8 2.5 5.5l-9.5 9.5-5-5L15 4c1.7 0 2.5-.5 2.5-.5zM4 15l5 5-2.5 2.5-5-5L4 15z"/>
                     </svg>
@@ -1434,10 +1250,8 @@
                 </div>
               </div>
 
-              <!-- BRIGHT CYAN HORIZONTAL DIVIDER -->
               <div class="w-full h-[2.5px] bg-[#00d2ff] shrink-0"></div>
 
-              <!-- BOTTOM 36%: DARK WAVY TEXT BOX WITH TITLE & THAI EFFECT -->
               <div class="ba-wavy-bg flex-1 px-2 py-1.5 flex flex-col justify-start text-left overflow-hidden">
                 <div class="w-4/5 h-[1px] bg-slate-600/70 mb-1"></div>
                 <div class="font-oswald font-bold text-white uppercase tracking-wide ${titleClass}">
@@ -1448,7 +1262,6 @@
                 </div>
               </div>
 
-              <!-- OPTIONAL REAL IMAGE OVERLAY (Shows automatically if local file exists or user uploads image) -->
               <img
                 src="${imgSrc}"
                 alt="${card.name}"
@@ -1458,14 +1271,12 @@
                 draggable="false"
               />
 
-              <!-- Leader Remaining Life Overlay Badge -->
               ${leaderLife !== null ? `
                 <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-rose-600/95 border border-white text-[9px] sm:text-[10px] font-oswald font-bold text-white tracking-wider shadow-[0_2px_10px_rgba(0,0,0,0.85)] z-20">
                   ❤️ LIFE ${leaderLife}/${card.cost}
                 </div>
               ` : ''}
 
-              <!-- Keyword & Soul Badges on Field -->
               ${(size === 'field' && (keywords.length > 0 || hasSoulStack || battleIndestructible)) ? `
                 <div class="absolute top-1.5 left-1.5 flex flex-col gap-0.5 z-20 pointer-events-none">
                   ${keywords.includes('Blocker') ? `
@@ -1480,21 +1291,18 @@
                 </div>
               ` : ''}
 
-              <!-- Glowing [DRESS] Aura Badge -->
               ${isDressed ? `
                 <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-cyan-400/95 border border-white text-[8px] sm:text-[9px] font-oswald font-bold text-slate-950 tracking-wider shadow-[0_0_12px_#00d2ff] z-20">
                   ✦ [DRESS]
                 </div>
               ` : ''}
 
-              <!-- RESTED / ATTACKED Indicator -->
               ${isRested ? `
                 <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 py-0.5 rounded bg-slate-950/90 border border-amber-400/80 text-center text-[9px] sm:text-[10px] font-oswald font-bold text-amber-300 tracking-wider shadow-lg z-20">
                   RESTED / ATTACKED
                 </div>
               ` : ''}
 
-              <!-- Interactive [ACT] Button directly on field unit when usable -->
               ${showActBtn && actRemaining > 0 ? `
                 <button onclick="event.stopPropagation(); triggerFieldAct(${zoneIndex})"
                   class="absolute bottom-1.5 inset-x-1.5 py-1 px-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-[9px] sm:text-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.85)] border border-white/60 transition z-30">
@@ -1502,7 +1310,6 @@
                 </button>
               ` : ''}
 
-              <!-- Interactive Yume [Soul ACT] Button on Soul-attached unit -->
               ${showSoulActBtn && soulActRemaining > 0 ? `
                 <button onclick="event.stopPropagation(); triggerSoulAct(${zoneIndex})"
                   class="absolute bottom-1.5 inset-x-1.5 py-1 px-1.5 rounded-lg bg-gradient-to-r from-amber-300 to-yellow-500 hover:from-amber-200 hover:to-yellow-400 text-slate-950 font-bold text-[8.5px] sm:text-[9.5px] shadow-[0_2px_10px_rgba(0,0,0,0.85)] border border-white/70 transition z-30">
@@ -1510,7 +1317,6 @@
                 </button>
               ` : ''}
 
-              <!-- Interactive Leader [ACT] Buttons on Player Leader Card -->
               ${(showLeaderAct1Btn || showLeaderAct2Btn) ? `
                 <div class="absolute bottom-1 inset-x-1 flex flex-col gap-0.5 z-30">
                   ${showLeaderAct1Btn ? `
@@ -1533,9 +1339,6 @@
       `;
     }
 
-    /**
-     * Allows selecting multiple card image files at once and auto-matching them by filename!
-     */
     function handleBulkCardImageUpload(inputEl) {
       const files = Array.from(inputEl.files || []);
       if (files.length === 0) return;
@@ -1618,17 +1421,15 @@
         const prof = customSoundProfiles[eventKey] || DEFAULT_SOUND_PROFILES[eventKey];
         if (!prof) return;
 
-        // If Admin uploaded a real audio file (.mp3/.wav/.ogg), play it!
         if (prof.customAudio) {
           try {
             const audio = new Audio(prof.customAudio);
             audio.volume = Math.min(1, Math.max(0.1, (prof.vol || 0.2) * 3.5));
             audio.play().catch(() => {});
             return;
-          } catch (e) { /* Fallback to synth */ }
+          } catch (e) {}
         }
 
-        // Otherwise play customizable Web Audio synthesizer tone
         this.playTone(prof.freq, prof.type, prof.duration, prof.vol, prof.slideTo);
         if (eventKey === 'dress') {
           setTimeout(() => this.playTone(prof.freq * 1.5, 'triangle', prof.duration * 0.85, prof.vol, prof.slideTo * 1.25), 90);
@@ -1654,7 +1455,7 @@
           gain.connect(this.ctx.destination);
           osc.start();
           osc.stop(this.ctx.currentTime + duration);
-        } catch (e) { /* Ignore audio errors before user gesture */ }
+        } catch (e) {}
       },
       draw() { this.playEvent('draw'); },
       summon() { this.playEvent('summon'); },
@@ -1688,15 +1489,8 @@
     let selectedLeaderId = 'iroha_pirate';
     let gameState = null;
 
-    /**
-     * Rule 4 (Updated +1 to every turn tier):
-     * - เทิร์นที่ 1-2 ของทั้ง 2 ฝ่าย เกจเพิ่มขึ้นทีละ 2 (+1 จากเดิม +1)
-     * - เทิร์นที่ 3-4 ของทั้ง 2 ฝ่าย เกจเพิ่มขึ้นทีละ 4 (+1 จากเดิม +3)
-     * - เทิร์นที่ 5 ขึ้นไป ของทั้ง 2 ฝ่าย เกจเพิ่มขึ้นทีละ 4 (+1 จากเดิม +3)
-     */
     function getTurnGaugeGain(sideTurnNumber) {
       if (sideTurnNumber <= 2) return 2;
-      if (sideTurnNumber <= 4) return 4;
       return 4;
     }
 
@@ -1715,11 +1509,11 @@
       return {
         turnNumber: 1,
         activeSide: 'player',
-        phase: 'main', // 'main' | 'battle'
+        phase: 'main',
         difficulty: gameState?.difficulty || 'hard',
         selectedHandIndex: null,
         selectedAttackerZone: null,
-        targetingMode: null, // null | { type: 'act', sourceSide, sourceZone, allowOwnField } | { type: 'ako_mod', delta } | { type: 'attach_yume', handIndex } | { type: 'leader_protect' }
+        targetingMode: null,
         mulliganSelected: new Set(),
         toramaruSelectedDiscard: new Set(),
         pendingAiAttackResume: null,
@@ -1730,7 +1524,7 @@
           life: playerMaxLife,
           leaderAct1UsedThisTurn: false,
           leaderAct2UsedThisTurn: false,
-          turnCount: 1, // เทิร์นที่ 1 ของผู้เล่น (+2 เกจ)
+          turnCount: 1,
           gauge: 2,
           deck: playerDeck,
           hand: playerHand,
@@ -1743,7 +1537,7 @@
           life: aiMaxLife,
           leaderAct1UsedThisTurn: false,
           leaderAct2UsedThisTurn: false,
-          turnCount: 0, // จะเพิ่มเป็น 1 เมื่อเข้าสู่เทิร์นแรกของ AI (+2 เกจ)
+          turnCount: 0,
           gauge: 0,
           deck: aiDeck,
           hand: aiHand,
@@ -1820,7 +1614,7 @@
     }
 
     /* ==========================================================================
-       4. CONTINUOUS EFFECTS ([CONT]) & LIVE STAT CALCULATION
+       4. CONTINUOUS EFFECTS & LIVE STAT CALCULATION
        ========================================================================== */
     function getEffectiveHandCost(side, cardId) {
       const baseCost = CARD_DB[cardId].cost;
@@ -1837,7 +1631,6 @@
       if (!unit) return 0;
       let power = CARD_DB[unit.cardId].power + (unit.tempPowerMod || 0);
 
-      // Opponent's [DRESS] Hina (Swimsuit) reduces all opponent field cards by -2000 Power
       const oppSide = side === 'player' ? 'ai' : 'player';
       const oppDressedHinaCount = gameState[oppSide].field.filter(
         u => u && u.cardId === 'hina_swimsuit' && u.dressed
@@ -1873,7 +1666,6 @@
         timer: null
       };
 
-      // Enforce max 4 visible items: immediately animate out & delete oldest if full
       while (gameState.logs.length >= MAX_VISIBLE_LOGS) {
         const oldest = gameState.logs.shift();
         if (oldest) {
@@ -1885,7 +1677,6 @@
       gameState.logs.push(entry);
       appendLogElement(entry);
 
-      // Schedule automatic expiration and removal after 4.5s
       entry.timer = setTimeout(() => {
         expireBattleLog(id);
       }, LOG_AUTO_EXPIRE_MS);
@@ -1922,7 +1713,6 @@
     }
 
     function renderLogs() {
-      // Logs are managed incrementally with smooth enter/exit animations; clean up if empty
       const container = document.getElementById('battleLogContainer');
       if (container && gameState.logs.length === 0) {
         container.innerHTML = '';
@@ -1953,9 +1743,6 @@
        ========================================================================== */
     let returnToMenuAfterFeature = false;
     function startNewGame() {
-      // Starting/restarting a match must cancel any pending menu-return flag.
-      // Otherwise closing a gameplay modal (mulligan, skill choice, etc.) can
-      // accidentally show the main menu over the battlefield and make the game unplayable.
       returnToMenuAfterFeature = false;
       document.getElementById('mainMenuOverlay')?.classList.add('hidden');
       document.getElementById('gameOverModal').classList.add('hidden');
@@ -2030,9 +1817,7 @@
         showToast('เฉพาะ Host เท่านั้นที่เริ่มเกมใหม่ได้');
         return;
       }
-      if (confirm('ต้องการเริ่มเกมใหม่หรือไม่? (เกมที่เล่นอยู่จะหายไป)')) {
-        startNewGame();
-      }
+      startNewGame();
     }
 
     function changeDifficulty(value) {
@@ -2070,7 +1855,6 @@
       p.leaderAct1UsedThisTurn = false;
       p.leaderAct2UsedThisTurn = false;
 
-      // "Until end of turn" effects expire on every unit when a new turn begins
       ['player', 'ai'].forEach(s => {
         gameState[s].field.forEach(u => {
           if (u) {
@@ -2080,7 +1864,6 @@
           }
         });
       });
-      // Ready the turn owner's units and reset their [ACT] counters
       p.field.forEach(u => {
         if (u) {
           u.rested = false;
@@ -2089,7 +1872,6 @@
         }
       });
 
-      // Draw 1 card (cannot draw = lose)
       if (p.deck.length === 0) {
         addLog(`${side === 'player' ? 'คุณ' : 'AI'} ไม่สามารถจั่วการ์ดได้!`, 'info');
         endGame(oppSide, `${side === 'player' ? 'คุณ' : 'คู่แข่ง'}ไม่มีการ์ดในกองให้จั่ว!`);
@@ -2122,7 +1904,6 @@
       addLog(`${side === 'player' ? 'คุณ' : 'AI'} เข้าสู่ Attack Phase!`, side);
       renderAll();
 
-      // Check if AI has Q.SPELL (LET'S GO, TORAMARU or custom Q.SPELL) when Player enters Attack Phase!
       if (side === 'player' && !p2pSession.connected) {
         const aiQSpellId = gameState.ai.hand.find(cId => CARD_DB[cId]?.type === 'Q.SPELL');
         const playerReadyAttackers = gameState.player.field.filter(u => u && !u.rested).length;
@@ -2150,7 +1931,7 @@
     }
 
     /* ==========================================================================
-       7. PLAYER INTERACTIONS: HAND, FIELD, SUMMON, DRESS, SPELL, ACT, CHARGE
+       7. PLAYER INTERACTIONS
        ========================================================================== */
     function inspectCard(cardId) {
       if (!cardId || !CARD_DB[cardId]) return;
@@ -2171,8 +1952,6 @@
       const cardId = gameState.player.hand[handIndex];
       inspectCard(cardId);
 
-      // Guest clicks must reach Host even when it is currently Host's turn:
-      // Host will sync the Guest's hand selection without allowing a play.
       if (p2pSession.connected && p2pSession.role === 'guest') {
         sendPeerMessage({ type: 'guest_action', action: 'hand_click', handIndex });
         return;
@@ -2196,15 +1975,11 @@
         return;
       }
 
-      // If SPELL, cast immediately!
       if (card.type === 'SPELL') {
         castSpellCard('player', handIndex);
         return;
       }
 
-      // Select a card from hand. Re-render the complete board so empty field
-      // zones immediately show their summon highlight and all click handlers
-      // remain synchronized after Inspector/modal UI changes.
       if (gameState.selectedHandIndex === handIndex) {
         gameState.selectedHandIndex = null;
       } else {
@@ -2236,7 +2011,6 @@
       const cost = getEffectiveHandCost(side, cardId);
       const preset = card.effectPreset || (cardId === 'iroha' ? 'spell_gain_2_gauge' : 'spell_gain_2_gauge');
 
-      // Special check for YUME: [เมื่อร่าย] นำการ์ดใบนี้ไปวางไว้ใต้การ์ดบนสนามฝั่งคุณที่มีความสามารถ [Soul]
       if (preset === 'spell_attach_soul_yume' || cardId === 'yume') {
         const soulZones = p.field
           .map((u, idx) => (u && isUnitSoul(side, idx) ? idx : -1))
@@ -2249,7 +2023,6 @@
           return;
         }
 
-        // If player has multiple [Soul] units, let player choose which one to attach Yume under
         if (side === 'player' && soulZones.length > 1) {
           cancelSelection();
           gameState.targetingMode = {
@@ -2260,7 +2033,6 @@
           return;
         }
 
-        // Attach directly to the available [Soul] unit (does NOT go to drop; goes into unit.soul!)
         attachYumeToSoulUnit(side, handIndex, soulZones[0]);
         return;
       }
@@ -2333,7 +2105,6 @@
         return;
       }
 
-      // 1. Targeting modes: [ACT] destroy / AKO power mod / YUME attach / Leader protection
       if (gameState.targetingMode) {
         const mode = gameState.targetingMode;
         if (!unit) return;
@@ -2361,7 +2132,6 @@
         return;
       }
 
-      // 2. Main Phase: Summon the selected hand card (NORMAL / DRESS over HINA)
       if (gameState.phase === 'main' && gameState.selectedHandIndex !== null) {
         const handIndex = gameState.selectedHandIndex;
         const cardId = gameState.player.hand[handIndex];
@@ -2388,7 +2158,6 @@
             return;
           }
           if (hinaZoneOnField !== -1) {
-            // Empty zone chosen while HINA is on the field -> let the player choose DRESS or normal summon
             openDressChoiceModal(
               () => summonUnitToZone('player', handIndex, hinaZoneOnField, true),
               () => summonUnitToZone('player', handIndex, zoneIndex, false)
@@ -2399,13 +2168,10 @@
           return;
         }
 
-        // Allow normal summon to overwrite an occupied unit zone.
-        // summonUnitToZone moves the replaced card (and its Soul cards) to Drop.
         summonUnitToZone('player', handIndex, zoneIndex, false);
         return;
       }
 
-      // 3. Battle Phase: Selecting an Attacker
       if (gameState.phase === 'battle') {
         if (gameState.player.turnCount === 1) {
           showToast('เทิร์นแรก (Turn 1) ไม่สามารถโจมตีได้');
@@ -2437,7 +2203,6 @@
         return;
       }
 
-      // Targeting modes aimed at the opponent's field ([ACT] destroy / AKO power debuff)
       if (gameState.targetingMode) {
         if (!targetUnit) return;
         const mode = gameState.targetingMode;
@@ -2451,11 +2216,9 @@
         return;
       }
 
-      // Only attack when in Battle Phase with a selected (Ready) attacker
       if (gameState.phase !== 'battle' || gameState.selectedAttackerZone === null) return;
       if (!targetUnit) return;
 
-      // Respect [Blocker] rule: must target a [Blocker] first if one exists
       if (hasBlockerOnField('ai') && !isUnitBlocker('ai', zoneIndex)) {
         showToast('🛡️ คู่แข่งมี [Blocker] อยู่บนสนาม! ต้องโจมตีการ์ด [Blocker] ก่อน');
         return;
@@ -2499,19 +2262,15 @@
       const cardId = p.hand[handIndex];
       const cost = getEffectiveHandCost(side, cardId);
 
-      // Pay Gauge & Remove from Hand
       p.gauge -= cost;
       p.hand.splice(handIndex, 1);
 
-      // Replacing a card already on this zone: send the old unit and its Soul cards to Drop.
-      // DRESS uses the same cleanup, while the normal summon can now overwrite an occupied zone too.
       if (p.field[zoneIndex]) {
         const oldUnit = p.field[zoneIndex];
         if (oldUnit.soul && oldUnit.soul.length > 0) p.drop.push(...oldUnit.soul);
         p.drop.push(oldUnit.cardId);
       }
 
-      // Place new unit
       p.field[zoneIndex] = makeUnitInstance(cardId, isDress);
       cancelSelection();
 
@@ -2531,7 +2290,6 @@
         spawnFloatingText(`${side}-zone-${zoneIndex}`, 'SUMMON!', 'text-cyan-300');
       }
 
-      // Trigger [เมื่อลง] (On-Summon) Effects
       const card = CARD_DB[cardId];
       const preset = card.effectPreset || (cardId === 'hina' ? 'on_summon_debuff_1000' : cardId === 'airi' ? 'on_summon_look_3' : 'none');
 
@@ -2645,12 +2403,8 @@
       document.getElementById('airiLookModal').classList.remove('hidden');
     }
 
-    /**
-     * Unified Deck Search Modal (used by Hoshino for "Yume" & Iroha Pirate for Cost <= 2)
-     */
     function openDeckSearchModal({ badge, title, desc, filterFn, side }) {
       const deck = gameState[side].deck;
-      // A guest's on-summon choice must be shown on the Guest screen, not on Host.
       if (p2pApplyingGuestAction && p2pSession.connected && p2pSession.role === 'host' && side === 'player') {
         const choices = [...new Set(deck.filter(filterFn))];
         if (!choices.length) {
@@ -2696,7 +2450,6 @@
         renderAll();
       };
 
-      // Deduplicate by cardId for cleaner UI display while preserving exact deck index
       const seenCardIds = new Set();
       const uniqueMatches = matchingIndices.filter(idx => {
         const cId = deck[idx];
@@ -2737,9 +2490,6 @@
       renderAll();
     }
 
-    /**
-     * Ako [เมื่อลง] Choice & Power Modification (+2000 / -2000)
-     */
     function openAkoChoiceModal() {
       const modal = document.getElementById('akoChoiceModal');
       document.getElementById('akoBuffBtn').onclick = () => {
@@ -2771,7 +2521,6 @@
     }
 
     function triggerAiAkoAbility() {
-      // Prefer debuffing Player's strongest unit by -2000, or buffing AI's own unit by +2000
       let bestOppIdx = -1;
       let bestOppPow = -1;
       gameState.player.field.forEach((u, idx) => {
@@ -2795,9 +2544,6 @@
       }
     }
 
-    /**
-     * Yume [CONT] [Soul] Granted [ACT]: Pay 1 Gauge -> +1000 Power (+2000 if name includes "Hoshino")
-     */
     function triggerSoulAct(zoneIndex) {
       if (p2pSession.connected && p2pSession.role === 'guest') {
         sendPeerMessage({ type: 'guest_action', action: 'soul_act', zoneIndex });
@@ -2830,9 +2576,6 @@
       renderAll();
     }
 
-    /**
-     * Iroha (Pirate) Leader [ACT] 1 & [ACT] 2
-     */
     function triggerLeaderActSearch() {
       if (gameState.gameOver || gameState.activeSide !== 'player') {
         showToast('ใช้ความสามารถนี้ได้เฉพาะในเทิร์นของคุณ');
@@ -2957,7 +2700,6 @@
       const deck = gameState.ai.deck;
       if (deck.length === 0) return;
       const topCards = deck.splice(0, Math.min(3, deck.length));
-      // AI priority: highest power / cost first
       topCards.sort((a, b) => (CARD_DB[b]?.power || 0) - (CARD_DB[a]?.power || 0));
       const picked = topCards.shift();
       gameState.ai.hand.push(picked);
@@ -2966,9 +2708,6 @@
       renderAll();
     }
 
-    /**
-     * [ACT] Ability Trigger (Hina & Hina Swimsuit)
-     */
     function triggerFieldAct(zoneIndex) {
       if (p2pSession.connected && p2pSession.role === 'guest') {
         sendPeerMessage({ type: 'guest_action', action: 'field_act', zoneIndex });
@@ -3022,17 +2761,11 @@
       cancelSelection();
     }
 
-    /**
-     * Centralized Destruction Handler respecting:
-     * 1. Iroha (Pirate) Battle Indestructible Shield (if isBattle === true)
-     * 2. [Soul] Substitution Rule: "ถ้าการ์ดที่Soulอยู่จะทำลายกาดในsoulก่อน"
-     */
     function tryDestroyFieldUnit(targetSide, targetZone, sourceLabel, isBattle = false) {
       const unit = gameState[targetSide].field[targetZone];
       if (!unit) return false;
       const unitName = CARD_DB[unit.cardId].name;
 
-      // 1. Battle Destruction Immunity (cannot be negated!)
       if (isBattle && unit.battleIndestructible) {
         unit.battleIndestructible = false;
         spawnFloatingText(`${targetSide}-zone-${targetZone}`, '🔰 กันแตกต่อสู้!', 'text-emerald-300');
@@ -3040,17 +2773,15 @@
         return false;
       }
 
-      // 2. [Soul] Rule: If a card is in [Soul], destroy the card in [Soul] first!
       if (unit.soul && unit.soul.length > 0) {
         const sacrificedSoulCardId = unit.soul.pop();
         gameState[targetSide].drop.push(sacrificedSoulCardId);
-        SoundFX.shield ? SoundFX.shield() : SoundFX.dress();
+        SoundFX.dress();
         spawnFloatingText(`${targetSide}-zone-${targetZone}`, `✦ SOUL SHIELD! (-${CARD_DB[sacrificedSoulCardId].name})`, 'text-amber-300');
         addLog(`✨ [Soul] ทำลาย [${CARD_DB[sacrificedSoulCardId].name}] ใน Soul แทน! ทำให้ [${unitName}] รอดจากการถูกทำลายโดย ${sourceLabel}!`, 'effect');
         return false;
       }
 
-      // 3. Normal Destruction
       gameState[targetSide].drop.push(unit.cardId);
       gameState[targetSide].field[targetZone] = null;
       SoundFX.destroy();
@@ -3060,7 +2791,7 @@
     }
 
     /* ==========================================================================
-       9. COMBAT & QUICK SPELL ("LET'S GO, TORAMARU") INTERRUPT
+       9. COMBAT & QUICK SPELL INTERRUPT
        ========================================================================== */
     function performUnitBattle(attackerSide, attackerZone, defenderZone) {
       const defenderSide = attackerSide === 'player' ? 'ai' : 'player';
@@ -3089,7 +2820,6 @@
         tryDestroyFieldUnit(attackerSide, attackerZone, `[${defName}]`, true);
       }
 
-      // Battle ends -> clear battleIndestructible on participating units
       if (gameState[attackerSide].field[attackerZone]) {
         gameState[attackerSide].field[attackerZone].battleIndestructible = false;
       }
@@ -3116,7 +2846,6 @@
 
       SoundFX.attack();
 
-      // Rule 2: Attacking a Player/Leader requires Power >= Leader Card's Power!
       if (atkPow < leaderPow) {
         spawnFloatingText(
           defenderSide === 'player' ? 'playerLeaderSlot' : 'aiLeaderSlot',
@@ -3143,9 +2872,6 @@
       }
     }
 
-    /**
-     * Checks if Player can cast a Q.SPELL (e.g. LET'S GO, TORAMARU) when AI enters Attack Phase
-     */
     function getCastablePlayerQSpellIndex() {
       const p = gameState.player;
       if (p.hand.length < 3) return -1;
@@ -3176,7 +2902,7 @@
         document.getElementById('confirmToramaruBtn').textContent = `🚀 ร่าย ${qSpellCard.name}!`;
 
         container.innerHTML = gameState.player.hand.map((cId, idx) => {
-          if (idx === qSpellIndex) return ''; // Cannot discard the Q.SPELL card being cast
+          if (idx === qSpellIndex) return '';
           const isPicked = gameState.toramaruSelectedDiscard.has(idx);
           return `
             <div onclick="toggleToramaruDiscard(${idx})" class="cursor-pointer shrink-0 transition ${isPicked ? 'ring-4 ring-rose-500 rounded-xl -translate-y-1' : 'opacity-85 hover:opacity-100'}">
@@ -3248,7 +2974,6 @@
       ai.hand.splice(toramaruIdx, 1);
       ai.drop.push(qSpellId);
 
-      // Discard 2 lowest priority cards
       const discardedNames = [];
       for (let i = 0; i < 2; i++) {
         const dId = ai.hand.pop();
@@ -3257,7 +2982,6 @@
       }
 
       playToramaruCutIn('ai', discardedNames, CARD_DB[qSpellId].name, qCost);
-      // Force end Player's Attack Phase immediately!
       setTimeout(() => {
         if (!gameState.gameOver && gameState.activeSide === 'player') {
           endPlayerTurn();
@@ -3293,7 +3017,6 @@
       if (gameState.gameOver || gameState.activeSide !== 'ai') return;
       const ai = gameState.ai;
 
-      // Step 1: Cast SPELL cards (Yume attaches to [Soul] unit; Iroha SP gains gauge)
       const spellIdx = ai.hand.findIndex(cId => {
         const c = CARD_DB[cId];
         if (!c || c.type !== 'SPELL') return false;
@@ -3311,7 +3034,6 @@
         return;
       }
 
-      // Step 1.5: Use Yume [Soul ACT] on AI's Soul-attached unit if AI has gauge and plans to attack
       if (ai.gauge >= 1 && ai.turnCount > 1) {
         const soulUnitZone = ai.field.findIndex(u => u && u.soul && u.soul.includes('yume') && u.soulActUsedThisTurn < 1);
         if (soulUnitZone !== -1) {
@@ -3329,7 +3051,6 @@
         }
       }
 
-      // Step 2: Summon Hina (Swimsuit) via [DRESS] over Hina if possible!
       const swimsuitIdx = ai.hand.indexOf('hina_swimsuit');
       if (swimsuitIdx !== -1) {
         const cost = getEffectiveHandCost('ai', 'hina_swimsuit');
@@ -3341,7 +3062,6 @@
         }
       }
 
-      // Step 3: Summon units onto empty zones
       const emptyZone = ai.field.findIndex(u => u === null);
       if (emptyZone !== -1) {
         const summonableIndices = ai.hand
@@ -3359,7 +3079,6 @@
         }
       }
 
-      // Step 4: Use [ACT] abilities (Hina / Hina Swimsuit) to destroy Player's strongest threat (prefer Blockers)
       if (ai.gauge >= 2 && gameState.player.field.some(u => u !== null)) {
         for (let z = 0; z < 3; z++) {
           const u = ai.field[z];
@@ -3385,7 +3104,6 @@
         }
       }
 
-      // Step 5: Rule — Turn 1 cannot attack! Otherwise transition to AI Attack Phase
       if (ai.turnCount === 1) {
         addLog('AI จบเทิร์นแรก (Turn 1 ไม่สามารถโจมตีได้)', 'ai');
         finishAiTurn();
@@ -3432,13 +3150,11 @@
         .filter(item => item.u !== null);
 
       if (playerUnits.length === 0) {
-        // Direct Attack against Player's Leader — only if atkPow >= Player's Leader Power!
         const playerLeaderPow = getEffectiveLeaderPower('player');
         if (atkPow >= playerLeaderPow) {
           performDirectAttack('ai', attackerZone);
           if (!gameState.gameOver) setTimeout(runAiBattleStep, 800);
         } else {
-          // Hold attack if AI's unit power is lower than Player's Leader Power
           ai.field[attackerZone].rested = true;
           renderAll();
           setTimeout(runAiBattleStep, 400);
@@ -3446,7 +3162,6 @@
         return;
       }
 
-      // Respect [Blocker] rule: If Player has any [Blocker], AI must target [Blocker] units first!
       const blockerTargets = playerUnits.filter(p => p.isBlocker);
       const validTargets = blockerTargets.length > 0 ? blockerTargets : playerUnits;
 
@@ -3454,7 +3169,6 @@
       const equalTrade = validTargets.filter(p => atkPow === p.pow);
 
       const executeAiAttackAgainstUnit = (targetZoneIdx) => {
-        // Allow Player to respond with Iroha (Pirate) opponent-turn [ACT] if eligible!
         if (canPlayerUseLeaderQuickActOnOpponentTurn() && atkPow >= getEffectiveUnitPower('player', targetZoneIdx)) {
           openLeaderQuickActModal(() => {
             performUnitBattle('ai', attackerZone, targetZoneIdx);
@@ -3471,7 +3185,6 @@
       } else if (equalTrade.length > 0 && (gameState.difficulty === 'hard' || blockerTargets.length > 0)) {
         executeAiAttackAgainstUnit(equalTrade[0].idx);
       } else {
-        // Hold attack if unfavorable
         ai.field[attackerZone].rested = true;
         renderAll();
         setTimeout(runAiBattleStep, 450);
@@ -3515,7 +3228,6 @@
     let renderAllFramePending = false;
     function renderAll() {
       if (!gameState || p2pApplyingGuestAction) return;
-      // Coalesce several render requests from one click into a single frame.
       if (renderAllFramePending) return;
       renderAllFramePending = true;
       requestAnimationFrame(() => {
@@ -3542,13 +3254,11 @@
           : 'Pandemonium Tactician (AI)';
       }
 
-      // Life Hearts (Dynamic based on Leader Cost!)
       document.getElementById('playerLifeDisplay').textContent =
         '❤️'.repeat(p.life) + '🖤'.repeat(Math.max(0, p.maxLife - p.life));
       document.getElementById('aiLifeDisplay').textContent =
         '❤️'.repeat(ai.life) + '🖤'.repeat(Math.max(0, ai.maxLife - ai.life));
 
-      // Gauges & Current Turn Gauge Gain Rate
       document.getElementById('playerGaugeText').textContent = p.gauge;
       document.getElementById('aiGaugeText').textContent = ai.gauge;
       document.getElementById('playerGaugeRateHint').textContent = `+${getTurnGaugeGain(p.turnCount || 1)}/เทิร์น`;
@@ -3559,11 +3269,9 @@
         `<span class="w-2 h-3.5 rounded-sm ${i < p.gauge ? 'bg-cyan-400 shadow-[0_0_6px_#00d2ff]' : 'bg-slate-800'}"></span>`
       ).join('');
 
-      // Hina Cost Discount Indicator
       const hasHina = p.field.some(u => u && u.cardId === 'hina') || p.hand.includes('hina');
       document.getElementById('hinaDiscountTag').classList.toggle('hidden', !hasHina);
 
-      // AI Debuff Badge
       const playerDressedCount = p.field.filter(u => u && u.cardId === 'hina_swimsuit' && u.dressed).length;
       const aiDebuffBadge = document.getElementById('aiDebuffBadge');
       if (playerDressedCount > 0) {
@@ -3573,21 +3281,18 @@
         aiDebuffBadge.classList.add('hidden');
       }
 
-      // Counts
       document.getElementById('playerHandCount').textContent = p.hand.length;
       document.getElementById('playerDeckCount').textContent = p.deck.length;
       document.getElementById('playerDropCount').textContent = p.drop.length;
       document.getElementById('aiDeckCount').textContent = ai.deck.length;
       document.getElementById('aiDropCount').textContent = ai.drop.length;
 
-      // AI Hand Card Backs
       document.getElementById('aiHandContainer').innerHTML = ai.hand.map(() => `
         <div class="w-5 h-7 rounded bg-gradient-to-br from-slate-800 to-slate-950 border border-rose-400/50 flex items-center justify-center shadow">
           <div class="w-2 h-2 rounded-full bg-rose-400/60"></div>
         </div>
       `).join('');
 
-      // Phase & Turn Banner
       const turnBadge = document.getElementById('turnIndicatorBadge');
       const isPlayerTurn = gameState.activeSide === 'player';
       const activeTurnNum = isPlayerTurn ? p.turnCount : ai.turnCount;
@@ -3604,7 +3309,6 @@
         battlePill.className = 'px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/50';
       }
 
-      // Guidance Prompt & Action Buttons
       const prompt = document.getElementById('actionPromptText');
       const cancelBtn = document.getElementById('cancelSelectionBtn');
       const nextBtn = document.getElementById('nextPhaseBtn');
@@ -3614,8 +3318,8 @@
         gameState.targetingMode !== null;
 
       cancelBtn.classList.toggle('hidden', !hasActiveSelection);
-
       nextBtn.classList.toggle('hidden', !isPlayerTurn);
+
       if (gameState.phase === 'main') {
         if (p.turnCount === 1) {
           nextBtn.textContent = 'จบเทิร์นแรก (Turn 1 ตีไม่ได้) ⏭️';
@@ -3675,7 +3379,6 @@
       const p = gameState[side];
       const isPlayerTurn = gameState.activeSide === 'player';
 
-      // Build Leader Card Slot (Column 1)
       const leaderId = p.leaderId;
       const leaderPow = getEffectiveLeaderPower(side);
       const leaderDomId = `${side}LeaderSlot`;
@@ -3715,12 +3418,10 @@
         </div>
       `;
 
-      // Build 3 Unit Zones (Columns 2-4)
       const unitSlotsHTML = p.field.map((unit, idx) => {
         const zoneDomId = `${side}-zone-${idx}`;
         const clickHandler = side === 'player' ? `onPlayerFieldZoneClick(${idx})` : `onAiFieldZoneClick(${idx})`;
 
-        // Determine highlight states
         let slotHighlight = 'border-slate-700/80 bg-slate-900/40';
         let cardExtraClass = '';
 
@@ -3806,7 +3507,6 @@
         `;
       }).join('');
 
-      // Build Column 5: Visible On-Field Deck Pile & Drop Zone Pile
       const topDropId = p.drop.length > 0 ? p.drop[p.drop.length - 1] : null;
       const topDropCard = topDropId ? CARD_DB[topDropId] : null;
       const topDropImg = topDropId ? getCardImageSrc(topDropId) : '';
@@ -3815,7 +3515,6 @@
 
       const pilesColumnHTML = `
         <div class="h-full max-h-[144px] xl:max-h-[168px] flex flex-col justify-between gap-1.5 border-l border-slate-700/70 pl-1.5 sm:pl-2">
-          <!-- ON-FIELD DECK PILE -->
           <div class="flex-1 min-h-0 rounded-lg bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 border ${deckColorBorder} field-pile-stack p-1 flex flex-col items-center justify-center relative overflow-hidden"
             title="กองการ์ด (${p.deck.length} ใบ)">
             <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,#38bdf8_0%,transparent_70%)]"></div>
@@ -3824,7 +3523,6 @@
             <span class="text-[7px] text-slate-400 z-10">กองการ์ด</span>
           </div>
 
-          <!-- ON-FIELD DROP ZONE PILE (Clickable to inspect Drop) -->
           <div onclick="openDropViewer('${side}')"
             onmouseenter="${topDropId ? `inspectCard('${topDropId}')` : ''}"
             class="flex-1 min-h-0 rounded-lg bg-slate-950/95 border border-amber-400/60 hover:border-amber-300 cursor-pointer p-1 flex flex-col items-center justify-center relative overflow-hidden shadow-md transition"
@@ -4020,9 +3718,9 @@
       if (titleEl) titleEl.textContent = `🃏 คลังการ์ดทั้งหมด (${totalCards} แบบ)`;
       const grid = document.getElementById('cardGalleryGrid');
       grid.innerHTML = Object.keys(CARD_DB).map(cardId => `
-        <button type="button" onclick="inspectCard('${cardId}'); closeCardGalleryModal();" onmouseenter="inspectCard('${cardId}')" class="flex flex-col items-center rounded-xl p-1 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400" title="เลือกเพื่อดูสกิลใน Inspector">
+        <button type="button" onclick="inspectCard('${cardId}'); openCardSkillQuickModal('${cardId}');" onmouseenter="inspectCard('${cardId}')" class="flex flex-col items-center rounded-xl p-1 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400" title="คลิกเพื่อดูความสามารถการ์ด">
           ${renderCardHTML(cardId, { size: 'large' })}
-          <span class="mt-1 text-[10px] text-cyan-200">เลือกดูสกิลใน Inspector</span>
+          <span class="mt-1 text-[10px] text-cyan-200">คลิกเพื่ออ่านสกิล</span>
         </button>
       `).join('');
       document.getElementById('cardGalleryModal').classList.remove('hidden');
@@ -4060,7 +3758,7 @@
     }
 
     /* ==========================================================================
-       13. ADMIN CONSOLE ENGINE (ARTWORK, AUDIO STUDIO & CARD CREATOR)
+       13. ADMIN CONSOLE ENGINE
        ========================================================================== */
     let newCardPendingImage = '';
 
@@ -4109,8 +3807,7 @@
         };
         localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
-        console.warn('LocalStorage quota reached; changes kept in active session.', err);
-        showToast('บันทึกในเซสชันปัจจุบันแล้ว (พื้นที่ LocalStorage เต็ม — แนะนำ Export JSON เก็บไว้)');
+        showToast('บันทึกในเซสชันปัจจุบันแล้ว');
       }
     }
 
@@ -4137,9 +3834,7 @@
           Object.assign(customDeckRecipe, parsed.customDeckRecipe);
         }
         updateCardGalleryHeaderCount();
-      } catch (err) {
-        console.warn('Could not load saved admin config:', err);
-      }
+      } catch (err) {}
     }
 
     function updateCardGalleryHeaderCount() {
@@ -4178,7 +3873,6 @@
       });
     }
 
-    /* --- TAB 1: REAL CARD IMAGE MANAGER --- */
     function renderAdminImageManager() {
       const grid = document.getElementById('adminImageManagerGrid');
       if (!grid) return;
@@ -4223,7 +3917,6 @@
       showToast(`อัปเดตลิงก์รูปการ์ด ${CARD_DB[cardId].name} แล้ว`);
     }
 
-    /* --- TAB 2: SOUND EFFECTS STUDIO --- */
     function renderAdminSoundManager() {
       const list = document.getElementById('adminSoundManagerList');
       if (!list) return;
@@ -4280,7 +3973,7 @@
     function updateSoundSynthParam(key, prop, val) {
       if (!customSoundProfiles[key]) return;
       customSoundProfiles[key][prop] = val;
-      customSoundProfiles[key].customAudio = null; // Switch back to synth when tweaking synth params
+      customSoundProfiles[key].customAudio = null;
       saveAdminConfigToStorage();
       renderAdminSoundManager();
       SoundFX.playEvent(key);
@@ -4316,7 +4009,6 @@
       showToast('คืนค่าเสียงเอฟเฟกต์ทั้งหมดเรียบร้อย');
     }
 
-    /* --- TAB 3: NEW CARD CREATOR & MANAGER --- */
     const EFFECT_PRESET_TEXTS = {
       on_summon_draw_1: '[เมื่อลง] จั่วการ์ด 1 ใบ',
       on_summon_gain_2_gauge: '[เมื่อลง] ได้รับเกจ 2 หน่วย',
@@ -4425,7 +4117,6 @@
         customDeckRecipe[id] = deckCopies;
       }
 
-      // Reset creator form
       document.getElementById('newCardNameInput').value = '';
       document.getElementById('newCardImageUrlInput').value = '';
       newCardPendingImage = '';
@@ -4436,7 +4127,7 @@
       renderAdminImageManager();
       updateNewCardPreview();
       SoundFX.dress();
-      showToast(`เพิ่มการ์ดใหม่ "${CARD_DB[id].name}" สำเร็จ! (กด "เริ่มใหม่" เพื่อใช้งานในเด็ค)`);
+      showToast(`เพิ่มการ์ดใหม่ "${CARD_DB[id].name}" สำเร็จ!`);
     }
 
     function deleteCustomCard(cardId) {
@@ -4462,7 +4153,7 @@
       if (countLabel) countLabel.textContent = customIds.length;
 
       if (customIds.length === 0) {
-        listEl.innerHTML = `<div class="text-slate-500 text-center py-4">ยังไม่มีการ์ดที่สร้างเพิ่ม — กรอกข้อมูลด้านซ้ายเพื่อสร้างการ์ดใหม่ได้เลย!</div>`;
+        listEl.innerHTML = `<div class="text-slate-500 text-center py-4">ยังไม่มีการ์ดที่สร้างเพิ่ม</div>`;
         return;
       }
 
@@ -4533,15 +4224,11 @@
     }
 
     /* ==========================================================================
-       14. FRIEND PLAY & SELF-HOST P2P MULTIPLAYER ENGINE (WEBRTC + LOCAL RELAY)
+       14. FRIEND PLAY P2P MULTIPLAYER ENGINE (PEERJS 6-DIGIT ROOM)
        ========================================================================== */
     const p2pSession = {
-      role: 'host', // 'host' | 'guest'
+      role: 'host',
       connected: false,
-      pc: null,
-      channel: null,
-      relaySocket: null,
-      relayUrl: localStorage.getItem('schale_tcg_relay_url') || '',
       peer: null,
       peerConn: null,
       roomCode: '',
@@ -4551,8 +4238,6 @@
     };
 
     function openP2PLobbyModal() {
-      const urlInput = document.getElementById('p2pRelayUrlInput');
-      if (urlInput) urlInput.value = p2pSession.relayUrl || '';
       updateP2PStatusUI();
       document.getElementById('p2pLobbyModal').classList.remove('hidden');
     }
@@ -4562,185 +4247,49 @@
       restoreMenuAfterFeatureClose();
     }
 
-    function selectP2PRole(role) {
-      p2pSession.role = role;
-      const hostBtn = document.getElementById('p2pModeHostBtn');
-      const joinBtn = document.getElementById('p2pModeJoinBtn');
-      const hostPanel = document.getElementById('p2pHostPanel');
-      const joinPanel = document.getElementById('p2pJoinPanel');
-
-      if (role === 'host') {
-        hostBtn.className = 'p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-400 text-left transition';
-        joinBtn.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400/60 text-left transition';
-        hostPanel.classList.remove('hidden');
-        joinPanel.classList.add('hidden');
-      } else {
-        joinBtn.className = 'p-3.5 rounded-xl bg-cyan-500/15 border-2 border-cyan-400 text-left transition';
-        hostBtn.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-emerald-400/60 text-left transition';
-        joinPanel.classList.remove('hidden');
-        hostPanel.classList.add('hidden');
-      }
-    }
-
-    function saveP2PRelayUrl() {
-      const val = (document.getElementById('p2pRelayUrlInput')?.value || '').trim();
-      p2pSession.relayUrl = val;
-      try { localStorage.setItem('schale_tcg_relay_url', val); } catch (e) {}
-      if (val) {
-        connectLocalRelaySocket(val);
-      } else {
-        showToast('ใช้โหมด WebRTC STUN อัตโนมัติ (ไม่ต้องใช้ Relay Server)');
-      }
-    }
-
-    function connectLocalRelaySocket(url) {
-      try {
-        if (p2pSession.relaySocket) p2pSession.relaySocket.close();
-        const ws = new WebSocket(url);
-        ws.onopen = () => {
-          showToast('เชื่อมต่อ Self-Host Relay Server สำเร็จ!');
-          updateP2PStatusUI();
-        };
-        ws.onmessage = (evt) => {
-          try {
-            const msg = JSON.parse(evt.data);
-            if (msg.type === 'signal_offer' && p2pSession.role === 'guest') {
-              document.getElementById('p2pGuestOfferInput').value = msg.payload;
-              showToast('ได้รับรหัส Offer จาก Host ผ่าน Self-Host Server แล้ว!');
-            } else if (msg.type === 'signal_answer' && p2pSession.role === 'host') {
-              document.getElementById('p2pHostAnswerInput').value = msg.payload;
-              showToast('ได้รับรหัส Answer จากเพื่อนผ่าน Self-Host Server แล้ว!');
-            }
-          } catch (e) {}
-        };
-        ws.onerror = () => showToast('ไม่สามารถเชื่อมต่อ Self-Host URL ได้ ตรวจสอบว่าสคริปต์รันอยู่หรือไม่');
-        p2pSession.relaySocket = ws;
-      } catch (e) {
-        showToast('รูปแบบ URL ไม่ถูกต้อง');
-      }
-    }
-
-    function downloadSelfHostServerScript() {
-      const serverCode = `// Self-Host Signaling & Room Relay Server for Kivotos Tactical Card Game
-// Run with: node schale-host.js (requires: npm install ws)
-const http = require('http');
-const { WebSocketServer } = require('ws');
-
-const PORT = process.env.PORT || 8787;
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('SCHALE SELF-HOST RELAY SERVER IS RUNNING ON PORT ' + PORT);
-});
-
-const wss = new WebSocketServer({ server });
-wss.on('connection', (ws) => {
-  ws.on('message', (raw) => {
-    wss.clients.forEach((client) => {
-      if (client !== ws && client.readyState === 1) {
-        client.send(raw.toString());
-      }
-    });
-  });
-});
-
-server.listen(PORT, '0.0.0.0', () => {
-  console.log('Self-Host Server active at ws://localhost:' + PORT);
-});
-`;
-      const blob = new Blob([serverCode], { type: 'application/javascript' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'schale-host.js';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์ schale-host.js สำหรับ Host บนคอมส่วนตัวแล้ว!');
-    }
-
-    function createPeerConnectionInstance() {
-      const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection;
-      const pc = new RTCPeer({
-        iceServers: [
-          { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'stun:stun1.l.google.com:19302' }
-        ]
-      });
-      pc.onconnectionstatechange = () => {
-        if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
-          p2pSession.connected = false;
-          updateP2PStatusUI();
-        }
-      };
-      return pc;
-    }
-
-    function waitForIceGatheringComplete(pc) {
-      return new Promise((resolve) => {
-        if (pc.iceGatheringState === 'complete') {
-          resolve();
-          return;
-        }
-        const checkState = () => {
-          if (pc.iceGatheringState === 'complete') {
-            pc.removeEventListener('icegatheringstatechange', checkState);
-            resolve();
-          }
-        };
-        pc.addEventListener('icegatheringstatechange', checkState);
-        setTimeout(resolve, 2500);
-      });
-    }
-
-    function attachDataChannel(channel) {
-      p2pSession.channel = channel;
-      channel.onopen = () => {
-        p2pSession.connected = true;
-        updateP2PStatusUI();
-        closeP2PLobbyModal();
-        showToast('เชื่อมต่อกับเพื่อนสำเร็จแล้ว! เริ่มดวลกันได้เลย');
-        if (p2pSession.role === 'host') {
-          startNewGame();
-        }
-      };
-      channel.onclose = () => {
-        p2pSession.connected = false;
-        updateP2PStatusUI();
-        showToast('การเชื่อมต่อกับเพื่อนสิ้นสุดลง');
-      };
-      channel.onmessage = (event) => {
-        try {
-          const msg = JSON.parse(event.data);
-          handleIncomingPeerMessage(msg);
-        } catch (err) {
-          console.warn('Invalid peer packet:', err);
-        }
-      };
-    }
-
-    function setSixDigitRoomStatus(message, isError=false) {
+    function setSixDigitRoomStatus(message, isError = false) {
       const el = document.getElementById('sixDigitRoomStatus');
-      if (el) { el.textContent = message; el.className = 'text-xs ' + (isError ? 'text-rose-300' : 'text-slate-300'); }
+      if (el) {
+        el.textContent = message;
+        el.className = 'text-xs ' + (isError ? 'text-rose-300' : 'text-slate-300');
+      }
     }
+
     function randomSixDigitCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let out = '';
-      for (let i=0;i<6;i++) out += chars[Math.floor(Math.random()*chars.length)];
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
       return out;
     }
+
     function copySixDigitRoomCode() {
       const code = p2pSession.roomCode;
       if (!code) { showToast('กรุณาสร้างห้องก่อน'); return; }
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(()=>showToast('คัดลอกรหัสห้องแล้ว')).catch(()=>showToast('รหัสห้อง: '+code));
-      else showToast('รหัสห้อง: '+code);
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกรหัสห้อง ' + code + ' แล้ว!');
+      } catch (e) {
+        showToast('รหัสห้อง: ' + code);
+      }
+      document.body.removeChild(tempInput);
     }
+
     function attachPeerJsConnection(conn, role) {
-      p2pSession.peerConn = conn; p2pSession.role = role;
+      p2pSession.peerConn = conn;
+      p2pSession.role = role;
       conn.on('open', () => {
         p2pSession.connected = true;
         setSixDigitRoomStatus('เชื่อมต่อสำเร็จแล้ว!');
-        updateP2PStatusUI(); closeP2PLobbyModal();
-        if (role === 'host') { startNewGame(); setTimeout(broadcastFullStateToPeer, 250); }
-        else {
+        updateP2PStatusUI();
+        closeP2PLobbyModal();
+        if (role === 'host') {
+          startNewGame();
+          setTimeout(broadcastFullStateToPeer, 250);
+        } else {
           const playerState = gameState?.player ? JSON.parse(JSON.stringify(gameState.player)) : null;
           sendPeerMessage({ type: 'guest_ready', playerState });
         }
@@ -4748,136 +4297,56 @@ server.listen(PORT, '0.0.0.0', () => {
       });
       conn.on('data', data => handleIncomingPeerMessage(data));
       conn.on('close', () => {
-        p2pSession.connected = false; p2pSession.peerConn = null; updateP2PStatusUI();
+        p2pSession.connected = false;
+        p2pSession.peerConn = null;
+        updateP2PStatusUI();
         setSixDigitRoomStatus('การเชื่อมต่อสิ้นสุดแล้ว', true);
       });
-      conn.on('error', err => {
-        console.error('PeerJS connection error', err);
+      conn.on('error', () => {
         setSixDigitRoomStatus('เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบรหัสและอินเทอร์เน็ต', true);
       });
     }
+
     async function createSixDigitRoom() {
       if (!window.Peer) { setSixDigitRoomStatus('โหลดระบบออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ', true); return; }
       disconnectPeerOnly();
-      const code = randomSixDigitCode(), peerId = 'schale-' + code.toLowerCase();
-      p2pSession.roomCode = code; p2pSession.role = 'host';
+      const code = randomSixDigitCode();
+      const peerId = 'schale-' + code.toLowerCase();
+      p2pSession.roomCode = code;
+      p2pSession.role = 'host';
       document.getElementById('sixDigitRoomCode').textContent = code;
       setSixDigitRoomStatus('กำลังเปิดห้อง… อย่าปิดหน้านี้');
-      const peer = new Peer(peerId); p2pSession.peer = peer;
+      const peer = new Peer(peerId);
+      p2pSession.peer = peer;
       peer.on('open', () => setSixDigitRoomStatus('ห้องพร้อมแล้ว รอเพื่อนเข้าร่วมด้วยรหัส ' + code));
       peer.on('connection', conn => attachPeerJsConnection(conn, 'host'));
       peer.on('error', err => {
-        console.error('PeerJS host error', err);
         setSixDigitRoomStatus(err.type === 'unavailable-id' ? 'รหัสซ้ำ กรุณาสร้างห้องใหม่' : 'เปิดห้องไม่สำเร็จ: ' + (err.type || 'network'), true);
       });
     }
+
     async function joinSixDigitRoom() {
       if (!window.Peer) { setSixDigitRoomStatus('โหลดระบบออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ', true); return; }
       const code = (document.getElementById('sixDigitJoinCode')?.value || '').trim().toUpperCase();
       if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { setSixDigitRoomStatus('กรุณากรอกรหัสห้อง 6 ตัวให้ถูกต้อง', true); return; }
-      disconnectPeerOnly(); p2pSession.roomCode = code; p2pSession.role = 'guest';
+      disconnectPeerOnly();
+      p2pSession.roomCode = code;
+      p2pSession.role = 'guest';
       setSixDigitRoomStatus('กำลังค้นหาห้อง ' + code + '…');
-      const peer = new Peer(); p2pSession.peer = peer;
+      const peer = new Peer();
+      p2pSession.peer = peer;
       peer.on('open', () => {
         const conn = peer.connect('schale-' + code.toLowerCase(), { reliable: true });
         attachPeerJsConnection(conn, 'guest');
       });
-      peer.on('error', err => {
-        console.error('PeerJS join error', err);
+      peer.on('error', () => {
         setSixDigitRoomStatus('เข้าห้องไม่สำเร็จ ตรวจสอบรหัส หรือให้ Host สร้างห้องใหม่', true);
       });
-    }
-
-    async function createHostInviteCode() {
-      disconnectPeerOnly();
-      p2pSession.role = 'host';
-      const pc = createPeerConnectionInstance();
-      p2pSession.pc = pc;
-      const dc = pc.createDataChannel('schale_tcg_channel');
-      attachDataChannel(dc);
-
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      await waitForIceGatheringComplete(pc);
-
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(pc.localDescription))));
-      document.getElementById('p2pHostOfferOutput').value = encoded;
-      if (p2pSession.relaySocket && p2pSession.relaySocket.readyState === 1) {
-        p2pSession.relaySocket.send(JSON.stringify({ type: 'signal_offer', payload: encoded }));
-      }
-      showToast('สร้างรหัสเชิญเรียบร้อย! ส่งให้เพื่อนเพื่อรับรหัสตอบกลับ');
-    }
-
-    async function acceptGuestAnswerCode() {
-      const raw = (document.getElementById('p2pHostAnswerInput')?.value || '').trim();
-      if (!raw || !p2pSession.pc) {
-        showToast('กรุณาสร้างรหัสเชิญก่อนและวางรหัส Answer จากเพื่อน');
-        return;
-      }
-      try {
-        const desc = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        await p2pSession.pc.setRemoteDescription(desc);
-        showToast('กำลังยืนยันการเชื่อมต่อกับเพื่อน...');
-      } catch (err) {
-        showToast('รหัส Answer ไม่ถูกต้อง');
-      }
-    }
-
-    async function generateGuestAnswerCode() {
-      const rawOffer = (document.getElementById('p2pGuestOfferInput')?.value || '').trim();
-      if (!rawOffer) {
-        showToast('กรุณาวางรหัสเชิญ (Offer) จากเพื่อนก่อน');
-        return;
-      }
-      try {
-        disconnectPeerOnly();
-        p2pSession.role = 'guest';
-        const pc = createPeerConnectionInstance();
-        p2pSession.pc = pc;
-        pc.ondatachannel = (evt) => attachDataChannel(evt.channel);
-
-        const offerDesc = JSON.parse(decodeURIComponent(escape(atob(rawOffer))));
-        await pc.setRemoteDescription(offerDesc);
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        await waitForIceGatheringComplete(pc);
-
-        const encodedAnswer = btoa(unescape(encodeURIComponent(JSON.stringify(pc.localDescription))));
-        document.getElementById('p2pGuestAnswerOutput').value = encodedAnswer;
-        if (p2pSession.relaySocket && p2pSession.relaySocket.readyState === 1) {
-          p2pSession.relaySocket.send(JSON.stringify({ type: 'signal_answer', payload: encodedAnswer }));
-        }
-        showToast('สร้างรหัสตอบกลับแล้ว! คัดลอกส่งกลับให้เพื่อน (Host)');
-      } catch (err) {
-        showToast('รหัส Offer ไม่ถูกต้องหรือหมดอายุ');
-      }
-    }
-
-    function copyTextareaValue(id) {
-      const el = document.getElementById(id);
-      if (!el || !el.value) {
-        showToast('ยังไม่มีรหัสให้คัดลอก');
-        return;
-      }
-      const done = () => showToast('คัดลอกรหัสแล้ว!');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(el.value).then(done).catch(() => {
-          el.select();
-          try { document.execCommand('copy'); done(); } catch (e) { showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง'); }
-        });
-      } else {
-        el.select();
-        try { document.execCommand('copy'); done(); } catch (e) { showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง'); }
-      }
     }
 
     function sendPeerMessage(data) {
       if (p2pSession.connected && p2pSession.peerConn && p2pSession.peerConn.open) {
         p2pSession.peerConn.send(data);
-        return;
-      }
-      if (p2pSession.connected && p2pSession.channel && p2pSession.channel.readyState === 'open') {
-        p2pSession.channel.send(JSON.stringify(data));
       }
     }
 
@@ -4906,318 +4375,285 @@ server.listen(PORT, '0.0.0.0', () => {
       document.getElementById('deckSearchTitle').textContent = msg.title || 'เลือกการ์ด';
       document.getElementById('deckSearchDesc').textContent = msg.desc || 'เลือกการ์ดที่ต้องการ';
       document.getElementById('deckSearchCardsGrid').innerHTML = choices.map(cId => {
-        const idx = deck.indexOf(cId);
         return `<div onclick="pickRemoteDeckSearchCard('${cId}')" class="cursor-pointer transition hover:-translate-y-2">${renderCardHTML(cId,{size:'hand'})}<div class="text-center mt-2 text-xs font-bold text-cyan-200">นำขึ้นมือ</div></div>`;
       }).join('');
       window.pickRemoteDeckSearchCard = (cardId) => {
         document.getElementById('deckSearchModal').classList.add('hidden');
-        sendPeerMessage({ type: 'remote_choice_result', kind: 'deck_search', cardId });
+        sendPeerMessage({ type: 'remote_choice_response', kind: 'deck_search', cardId });
       };
       window.skipDeckSearch = () => {
         document.getElementById('deckSearchModal').classList.add('hidden');
-        sendPeerMessage({ type: 'remote_choice_result', kind: 'deck_search', cardId: null });
+        sendPeerMessage({ type: 'remote_choice_response', kind: 'deck_search', cardId: null });
       };
       document.getElementById('deckSearchModal').classList.remove('hidden');
     }
 
-    function maybeOpenGuestQSpellPrompt() {
-      if (!p2pSession.connected || p2pSession.role !== 'guest' || !gameState) return;
-      if (gameState.activeSide !== 'ai' || gameState.phase !== 'battle') return;
-      if (p2pSession.guestQSpellPromptTurn === gameState.turnNumber) return;
-      if (!canPlayerCastToramaru()) return;
-      p2pSession.guestQSpellPromptTurn = gameState.turnNumber;
-      setTimeout(() => {
-        if (p2pSession.connected && p2pSession.role === 'guest' && gameState.activeSide === 'ai' && gameState.phase === 'battle') {
-          openToramaruInterruptModal(() => {});
-        }
-      }, 80);
-    }
-
-    function applyPerspectiveStateFromHost(incoming) {
-      // Avoid rebuilding the entire board when only selection/hover state changed.
-      if (gameState) {
-        const currentCore = JSON.stringify({ turnNumber: gameState.turnNumber, activeSide: gameState.activeSide, phase: gameState.phase, gameOver: gameState.gameOver, player: gameState.player, ai: gameState.ai, logs: gameState.logs.map(l => ({ message: l.message, style: l.style })) });
-        const incomingCore = JSON.stringify({ turnNumber: incoming.turnNumber, activeSide: incoming.activeSide, phase: incoming.phase, gameOver: incoming.gameOver, player: incoming.player, ai: incoming.ai, logs: incoming.logs || [] });
-        if (currentCore === incomingCore) {
-          gameState.selectedHandIndex = incoming.selectedHandIndex ?? null;
-          gameState.selectedAttackerZone = incoming.selectedAttackerZone ?? null;
-          gameState.targetingMode = incoming.targetingMode ?? null;
-          gameState.inspectedCardId = incoming.inspectedCardId || gameState.inspectedCardId;
-          updateHandSelectionVisual();
-          renderFieldZones('player');
-          renderInspector();
-          maybeOpenGuestQSpellPrompt();
+    function applyRemoteChoiceResponse(msg) {
+      const pending = p2pSession.pendingRemoteChoice;
+      p2pSession.pendingRemoteChoice = null;
+      if (!pending || pending.kind !== 'deck_search' || pending.side !== 'ai') return;
+      const deck = gameState.ai.deck;
+      if (msg.cardId && pending.allowedCardIds.includes(msg.cardId)) {
+        const idx = deck.indexOf(msg.cardId);
+        if (idx !== -1) {
+          const picked = deck.splice(idx, 1)[0];
+          gameState.ai.hand.push(picked);
+          gameState.ai.deck = shuffleArray(gameState.ai.deck);
+          addLog(`🔍 เพื่อนเลือก [${CARD_DB[picked]?.name || picked}] จากกองการ์ดและสับกอง`, 'ai');
+          renderAll();
           return;
         }
       }
-      if (gameState && gameState.logs) {
-        gameState.logs.forEach(l => clearTimeout(l.timer));
-      }
-      gameState = createInitialState();
-      gameState.turnNumber = incoming.turnNumber;
-      gameState.activeSide = incoming.activeSide;
-      gameState.phase = incoming.phase;
-      gameState.gameOver = incoming.gameOver;
-      gameState.player = incoming.player;
-      gameState.ai = incoming.ai;
-      gameState.selectedHandIndex = incoming.selectedHandIndex ?? null;
-      gameState.selectedAttackerZone = incoming.selectedAttackerZone ?? null;
-      gameState.targetingMode = incoming.targetingMode ?? null;
-      gameState.inspectedCardId = incoming.inspectedCardId || null;
-      gameState.logs = [];
-
-      const logContainer = document.getElementById('battleLogContainer');
-      if (logContainer) logContainer.innerHTML = '';
-      (incoming.logs || []).forEach(item => {
-        const id = logSeqId++;
-        const entry = {
-          id,
-          message: item.message,
-          style: item.style,
-          timer: setTimeout(() => expireBattleLog(id), LOG_AUTO_EXPIRE_MS)
-        };
-        gameState.logs.push(entry);
-        appendLogElement(entry);
-      });
+      gameState.ai.deck = shuffleArray(deck);
+      addLog('🔍 เพื่อนไม่เลือกการ์ดจากการค้นหาและสับกองการ์ด', 'ai');
       renderAll();
-      maybeOpenGuestQSpellPrompt();
     }
 
     function broadcastFullStateToPeer() {
       if (!p2pSession.connected || p2pSession.role !== 'host' || !gameState) return;
       sendPeerMessage({
-        type: 'sync_state',
-        guestPerspective: serializePerspectiveState('ai')
+        type: 'state_sync',
+        state: serializePerspectiveState('ai')
       });
     }
 
-    function handleIncomingPeerMessage(msg) {
-      if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (_) { return; } }
-      if (msg.type === 'sync_state' && p2pSession.role === 'guest') {
-        applyPerspectiveStateFromHost(msg.guestPerspective);
-        return;
+    function applyReceivedFullState(receivedState) {
+      if (!receivedState) return;
+      document.getElementById('mainMenuOverlay')?.classList.add('hidden');
+      document.getElementById('mulliganModal')?.classList.add('hidden');
+
+      if (!gameState) gameState = createInitialState();
+
+      gameState.turnNumber = receivedState.turnNumber;
+      gameState.activeSide = receivedState.activeSide;
+      gameState.phase = receivedState.phase;
+      gameState.gameOver = receivedState.gameOver;
+      gameState.player = receivedState.player;
+      gameState.ai = receivedState.ai;
+      gameState.selectedHandIndex = receivedState.selectedHandIndex ?? null;
+      gameState.selectedAttackerZone = receivedState.selectedAttackerZone ?? null;
+      gameState.targetingMode = receivedState.targetingMode ?? null;
+      if (receivedState.inspectedCardId) gameState.inspectedCardId = receivedState.inspectedCardId;
+
+      if (gameState.activeSide !== 'player' && gameState.phase === 'battle' && canPlayerCastToramaru() && p2pSession.guestQSpellPromptTurn !== gameState.turnNumber) {
+        p2pSession.guestQSpellPromptTurn = gameState.turnNumber;
+        openToramaruInterruptModal(() => {});
       }
+
+      if (gameState.gameOver) {
+        if (gameState.player.life <= 0) {
+          endGame('ai', 'LIFE ของ Leader คุณเหลือ 0!');
+        } else if (gameState.ai.life <= 0) {
+          endGame('player', 'คุณลด LIFE ของ Leader เพื่อนเหลือ 0!');
+        }
+      }
+
+      renderAll();
+    }
+
+    function handleIncomingPeerMessage(msg) {
+      if (!msg || !msg.type) return;
+
       if (msg.type === 'guest_ready' && p2pSession.role === 'host') {
         if (msg.playerState && gameState) {
-          gameState.ai = JSON.parse(JSON.stringify(msg.playerState));
-          renderAll();
+          gameState.ai = msg.playerState;
         }
         broadcastFullStateToPeer();
+        showToast('เพื่อนพร้อมเล่นแล้ว! ส่งข้อมูลสนามเรียบร้อย');
         return;
       }
-      if (msg.type === 'remote_choice_request' && p2pSession.role === 'guest' && gameState) {
+
+      if (msg.type === 'state_sync' && p2pSession.role === 'guest') {
+        applyReceivedFullState(msg.state);
+        return;
+      }
+
+      if (msg.type === 'remote_choice_request' && p2pSession.role === 'guest') {
         if (msg.kind === 'deck_search') showRemoteDeckSearchChoice(msg);
         return;
       }
-      if (msg.type === 'remote_choice_result' && p2pSession.role === 'host' && gameState) {
-        const pending = p2pSession.pendingRemoteChoice;
-        if (!pending || pending.kind !== msg.kind || msg.kind !== 'deck_search') return;
-        const guest = gameState.ai;
-        if (msg.cardId && pending.allowedCardIds.includes(msg.cardId)) {
-          const idx = guest.deck.indexOf(msg.cardId);
-          if (idx !== -1) {
-            const [chosen] = guest.deck.splice(idx, 1);
-            guest.hand.push(chosen);
-            addLog(`🔍 Guest ค้นหา [${CARD_DB[chosen]?.name || chosen}] จากกองการ์ด นำขึ้นมือ และสับกองการ์ด!`, 'effect');
-          }
-        } else {
-          addLog('🔍 Guest ไม่เลือกการ์ดจากการค้นหา', 'info');
-        }
-        guest.deck = shuffleArray(guest.deck);
-        p2pSession.pendingRemoteChoice = null;
-        renderAll();
-        broadcastFullStateToPeer();
-        return;
-      }
-      if (msg.type !== 'guest_action' || p2pSession.role !== 'host' || !gameState) return;
-
-      // Q.SPELL is an interrupt: Guest may respond during Host's Attack Phase.
-      if (msg.action === 'qspell_confirm') {
-        if (gameState.activeSide !== 'player' || gameState.phase !== 'battle') return;
-        const guest = gameState.ai;
-        if (guest.hand.length < 3) return;
-        const qIdx = guest.hand.findIndex(id => CARD_DB[id]?.type === 'Q.SPELL');
-        if (qIdx < 0) return;
-        const qId = guest.hand[qIdx];
-        const cost = getEffectiveHandCost('ai', qId);
-        const discard = [...new Set((msg.discardIndices || []).filter(i => Number.isInteger(i) && i >= 0 && i < guest.hand.length && i !== qIdx))];
-        if (discard.length !== 2 || guest.gauge < cost) return;
-        const remove = [qIdx, ...discard].sort((a,b) => b-a);
-        const discardedNames = [];
-        remove.forEach(i => { const id = guest.hand.splice(i,1)[0]; guest.drop.push(id); if (id !== qId) discardedNames.push(CARD_DB[id]?.name || id); });
-        guest.gauge -= cost;
-        addLog(`🚀 Guest ร่าย [${CARD_DB[qId]?.name || qId}] และทิ้งการ์ด 2 ใบ: ${discardedNames.join(', ')}`, 'effect');
-        playToramaruCutIn('ai', discardedNames, CARD_DB[qId]?.name || qId, cost);
-        renderAll(); broadcastFullStateToPeer();
+      if (msg.type === 'remote_choice_response' && p2pSession.role === 'host') {
+        applyRemoteChoiceResponse(msg);
         return;
       }
 
-      // During Host's turn, accept only hand-selection/inspection state from Guest.
-      // Do not execute card plays or abilities until Guest's actual turn.
-      if (gameState.activeSide !== 'ai') {
-        if (msg.action === 'hand_click' && Number.isInteger(msg.handIndex) && msg.handIndex >= 0 && msg.handIndex < gameState.ai.hand.length) {
-          p2pSession.remoteSelection.selectedHandIndex = msg.handIndex;
-          p2pSession.remoteSelection.inspectedCardId = gameState.ai.hand[msg.handIndex];
-          broadcastFullStateToPeer();
+      if (msg.type === 'guest_action' && p2pSession.role === 'host') {
+        executeGuestActionAsHost(msg);
+      }
+    }
+
+    function executeGuestActionAsHost(msg) {
+      if (!gameState || gameState.gameOver) return;
+
+      if (msg.action === 'qspell_confirm' && gameState.activeSide === 'player' && gameState.phase === 'battle') {
+        const ai = gameState.ai;
+        const qSpellIdx = ai.hand.findIndex(cId => CARD_DB[cId]?.type === 'Q.SPELL' && ai.gauge >= getEffectiveHandCost('ai', cId));
+        const indices = Array.isArray(msg.discardIndices) ? msg.discardIndices : [];
+        if (qSpellIdx !== -1 && indices.length === 2 && ai.hand.length >= 3 && !indices.includes(qSpellIdx)) {
+          const qSpellId = ai.hand[qSpellIdx];
+          const qCost = getEffectiveHandCost('ai', qSpellId);
+          ai.gauge -= qCost;
+          const toRemove = [qSpellIdx, ...indices].sort((a, b) => b - a);
+          const discardedNames = [];
+          toRemove.forEach(idx => {
+            const removedId = ai.hand.splice(idx, 1)[0];
+            if (removedId) {
+              ai.drop.push(removedId);
+              if (idx !== qSpellIdx) discardedNames.push(CARD_DB[removedId]?.name || removedId);
+            }
+          });
+          playToramaruCutIn('ai', discardedNames, CARD_DB[qSpellId].name, qCost);
+          setTimeout(() => {
+            if (!gameState.gameOver && gameState.activeSide === 'player') {
+              endPlayerTurn();
+            }
+          }, 1500);
         }
         return;
       }
 
-      const hostPlayer = gameState.player;
-      const guestPlayer = gameState.ai;
-      const oldActiveSide = gameState.activeSide;
-      const hostSelection = {
-        selectedHandIndex: gameState.selectedHandIndex,
-        selectedAttackerZone: gameState.selectedAttackerZone,
-        targetingMode: gameState.targetingMode,
-        inspectedCardId: gameState.inspectedCardId
-      };
-      const remote = p2pSession.remoteSelection;
+      if (gameState.activeSide !== 'ai') return;
+
+      const realPlayer = gameState.player;
+      const realAi = gameState.ai;
+      const hostSelHand = gameState.selectedHandIndex;
+      const hostSelAtk = gameState.selectedAttackerZone;
+      const hostTarget = gameState.targetingMode;
+      const hostInspect = gameState.inspectedCardId;
+
+      gameState.player = realAi;
+      gameState.ai = realPlayer;
+      gameState.activeSide = 'player';
+      gameState.selectedHandIndex = p2pSession.remoteSelection.selectedHandIndex;
+      gameState.selectedAttackerZone = p2pSession.remoteSelection.selectedAttackerZone;
+      gameState.targetingMode = p2pSession.remoteSelection.targetingMode;
+      gameState.inspectedCardId = p2pSession.remoteSelection.inspectedCardId || hostInspect;
+
       p2pApplyingGuestAction = true;
+      let endedTurn = false;
       try {
-        // Execute Guest actions in a temporary local-player perspective, with a separate selection context.
-        gameState.player = guestPlayer;
-        gameState.ai = hostPlayer;
-        gameState.activeSide = 'player';
-        gameState.selectedHandIndex = remote.selectedHandIndex;
-        gameState.selectedAttackerZone = remote.selectedAttackerZone;
-        gameState.targetingMode = remote.targetingMode;
-        gameState.inspectedCardId = remote.inspectedCardId;
-
-        if (msg.action === 'hand_click') onPlayerHandCardClick(msg.handIndex);
-        else if (msg.action === 'field_act') triggerFieldAct(msg.zoneIndex);
-        else if (msg.action === 'soul_act') triggerSoulAct(msg.zoneIndex);
-        else if (msg.action === 'player_field_click') onPlayerFieldZoneClick(msg.zoneIndex);
-        else if (msg.action === 'ai_field_click') onAiFieldZoneClick(msg.zoneIndex);
-        else if (msg.action === 'ai_leader_click') onAiLeaderClick();
-        else if (msg.action === 'enter_attack') enterAttackPhase('player');
-        else if (msg.action === 'end_turn') {
-          const updatedGuest = gameState.player;
-          const updatedHost = gameState.ai;
-          p2pSession.remoteSelection = { selectedHandIndex: null, selectedAttackerZone: null, targetingMode: null, inspectedCardId: null };
-          gameState.player = updatedHost;
-          gameState.ai = updatedGuest;
-          Object.assign(gameState, hostSelection);
-          gameState.activeSide = 'player';
-          p2pApplyingGuestAction = false;
-          beginTurn('player');
-          renderAll();
-          broadcastFullStateToPeer();
-          return;
+        if (msg.action === 'hand_click') {
+          onPlayerHandCardClick(msg.handIndex);
+        } else if (msg.action === 'player_field_click') {
+          onPlayerFieldZoneClick(msg.zoneIndex);
+        } else if (msg.action === 'ai_field_click') {
+          onAiFieldZoneClick(msg.zoneIndex);
+        } else if (msg.action === 'ai_leader_click') {
+          onAiLeaderClick();
+        } else if (msg.action === 'field_act') {
+          triggerFieldAct(msg.zoneIndex);
+        } else if (msg.action === 'soul_act') {
+          triggerSoulAct(msg.zoneIndex);
+        } else if (msg.action === 'enter_attack') {
+          if (gameState.phase === 'main') {
+            gameState.phase = 'battle';
+            gameState.selectedHandIndex = null;
+            gameState.selectedAttackerZone = null;
+            gameState.targetingMode = null;
+            addLog('เพื่อนเข้าสู่ Attack Phase!', 'ai');
+          }
+        } else if (msg.action === 'end_turn') {
+          endedTurn = true;
         }
-
-        const updatedGuest = gameState.player;
-        const updatedHost = gameState.ai;
-        const temporaryActive = gameState.activeSide;
-        p2pSession.remoteSelection = {
-          selectedHandIndex: gameState.selectedHandIndex,
-          selectedAttackerZone: gameState.selectedAttackerZone,
-          targetingMode: gameState.targetingMode,
-          inspectedCardId: gameState.inspectedCardId
-        };
-        gameState.player = updatedHost;
-        gameState.ai = updatedGuest;
-        gameState.activeSide = temporaryActive === 'player' ? 'ai' : 'player';
-        Object.assign(gameState, hostSelection);
-        if (gameState.activeSide !== 'player' && gameState.activeSide !== 'ai') gameState.activeSide = oldActiveSide;
-      } catch (err) {
-        console.error('Failed to apply Guest action:', err);
-        Object.assign(gameState, hostSelection);
       } finally {
         p2pApplyingGuestAction = false;
-      }
-      renderAll();
-      broadcastFullStateToPeer();
-    }
+        p2pSession.remoteSelection.selectedHandIndex = endedTurn ? null : gameState.selectedHandIndex;
+        p2pSession.remoteSelection.selectedAttackerZone = endedTurn ? null : gameState.selectedAttackerZone;
+        p2pSession.remoteSelection.targetingMode = endedTurn ? null : gameState.targetingMode;
+        p2pSession.remoteSelection.inspectedCardId = gameState.inspectedCardId;
 
-    function disconnectPeerOnly() {
-      if (p2pSession.peerConn) { try { p2pSession.peerConn.close(); } catch (e) {} p2pSession.peerConn = null; }
-      if (p2pSession.peer) { try { p2pSession.peer.destroy(); } catch (e) {} p2pSession.peer = null; }
-      if (p2pSession.channel) {
-        try { p2pSession.channel.close(); } catch (e) {}
-        p2pSession.channel = null;
+        gameState.player = realPlayer;
+        gameState.ai = realAi;
+        gameState.activeSide = 'ai';
+        gameState.selectedHandIndex = hostSelHand;
+        gameState.selectedAttackerZone = hostSelAtk;
+        gameState.targetingMode = hostTarget;
+        gameState.inspectedCardId = hostInspect;
       }
-      if (p2pSession.pc) {
-        try { p2pSession.pc.close(); } catch (e) {}
-        p2pSession.pc = null;
-      }
-      p2pSession.connected = false;
-      p2pSession.remoteSelection = { selectedHandIndex: null, selectedAttackerZone: null, targetingMode: null, inspectedCardId: null };
-      p2pSession.pendingRemoteChoice = null;
-      p2pSession.guestQSpellPromptTurn = null;
-    }
 
-    function disconnectP2PSession() {
-      disconnectPeerOnly();
-      if (p2pSession.relaySocket) {
-        try { p2pSession.relaySocket.close(); } catch (e) {}
-        p2pSession.relaySocket = null;
+      if (endedTurn) {
+        addLog(`เพื่อนจบเทิร์นที่ ${gameState.ai.turnCount}`, 'ai');
+        beginTurn('player');
+      } else {
+        renderAll();
       }
-      updateP2PStatusUI();
-      showToast('ตัดการเชื่อมต่อผู้เล่นอื่นแล้ว (กลับสู่โหมด AI)');
-      startNewGame();
     }
 
     function updateP2PStatusUI() {
       const badge = document.getElementById('p2pStatusBadge');
       const btnLabel = document.getElementById('p2pLobbyBtnLabel');
-      const discBtn = document.getElementById('p2pDisconnectBtn');
-      if (!badge || !btnLabel || !discBtn) return;
+      const disconnectBtn = document.getElementById('p2pDisconnectBtn');
 
       if (p2pSession.connected) {
-        const roleText = p2pSession.role === 'host' ? 'HOST CONNECTED' : 'GUEST CONNECTED';
-        badge.textContent = roleText;
-        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-bold';
-        btnLabel.textContent = p2pSession.role === 'host' ? 'Host ห้องอยู่' : 'เชื่อมต่อเพื่อนแล้ว';
-        discBtn.classList.remove('hidden');
+        if (badge) {
+          badge.textContent = p2pSession.role === 'host' ? '🟢 ONLINE (HOST)' : '🟢 ONLINE (GUEST)';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-bold';
+        }
+        if (btnLabel) btnLabel.textContent = p2pSession.role === 'host' ? 'P2P: HOST 🟢' : 'P2P: GUEST 🟢';
+        if (disconnectBtn) disconnectBtn.classList.remove('hidden');
       } else {
-        badge.textContent = 'OFFLINE (AI MODE)';
-        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-semibold';
-        btnLabel.textContent = 'เล่นกับเพื่อน';
-        discBtn.classList.add('hidden');
+        if (badge) {
+          badge.textContent = 'OFFLINE (AI MODE)';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-semibold';
+        }
+        if (btnLabel) btnLabel.textContent = 'เล่นกับเพื่อน';
+        if (disconnectBtn) disconnectBtn.classList.add('hidden');
       }
     }
 
-    function hideMainMenu() { document.getElementById('mainMenuOverlay')?.classList.add('hidden'); }
+    function disconnectPeerOnly() {
+      if (p2pSession.peerConn) {
+        try { p2pSession.peerConn.close(); } catch (e) {}
+        p2pSession.peerConn = null;
+      }
+      if (p2pSession.peer) {
+        try { p2pSession.peer.destroy(); } catch (e) {}
+        p2pSession.peer = null;
+      }
+      p2pSession.connected = false;
+      p2pSession.roomCode = '';
+    }
+
+    function disconnectP2PSession() {
+      disconnectPeerOnly();
+      p2pSession.role = 'host';
+      updateP2PStatusUI();
+      showToast('ตัดการเชื่อมต่อกับเพื่อนแล้ว กลับสู่โหมดดวล AI');
+      renderAll();
+    }
+
+    function menuStartAIGame() {
+      returnToMenuAfterFeature = false;
+      document.getElementById('mainMenuOverlay')?.classList.add('hidden');
+      startNewGame();
+    }
+    function menuOpenFeature(feature) {
+      returnToMenuAfterFeature = true;
+      document.getElementById('mainMenuOverlay')?.classList.add('hidden');
+      if (feature === 'online') openP2PLobbyModal();
+      else if (feature === 'deck') openDeckBuilder();
+      else if (feature === 'cards') openCardGalleryModal();
+      else if (feature === 'rules') openRulesModal();
+      else if (feature === 'admin') openAdminConsole();
+    }
     function restoreMenuAfterFeatureClose() {
       if (!returnToMenuAfterFeature) return;
       returnToMenuAfterFeature = false;
       document.getElementById('mainMenuOverlay')?.classList.remove('hidden');
     }
-    function menuStartAIGame() {
-      if (p2pSession?.connected) { showToast('กรุณาออกจากห้องออนไลน์ก่อนเริ่มเกมกับ AI'); return; }
-      returnToMenuAfterFeature = false;
-      hideMainMenu();
-      // Clear any feature/gameplay overlays before creating a fresh match.
-      ['deckBuilderModal','cardGalleryModal','cardSkillQuickModal','adminConsoleModal',
-       'rulesModal','p2pLobbyModal','dropViewerModal','mulliganModal','dressChoiceModal',
-       'akoChoiceModal','airiLookModal','deckSearchModal','leaderQuickActModal',
-       'toramaruInterruptModal','gameOverModal'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
-      });
-      startNewGame();
-    }
-    function menuOpenFeature(which) {
-      returnToMenuAfterFeature = true;
-      hideMainMenu();
-      if (which === 'online') openP2PLobbyModal();
-      else if (which === 'deck') openDeckBuilder();
-      else if (which === 'cards') openCardGalleryModal();
-      else if (which === 'rules') openRulesModal();
-      else if (which === 'admin') openAdminConsole();
-    }
     function returnToMainMenu() {
-      if (p2pSession?.connected) { showToast('กรุณาตัดการเชื่อมต่อออนไลน์ก่อนกลับเมนู'); return; }
+      returnToMenuAfterFeature = false;
       document.getElementById('mainMenuOverlay')?.classList.remove('hidden');
     }
 
-    // Boot into a neutral state. Only menuStartAIGame starts the AI match.
-    window.onload = function () {
+    // Boot application safely without starting AI match prematurely
+    window.addEventListener('DOMContentLoaded', () => {
       loadAdminConfigFromStorage();
+      applyNewCardPreset();
       gameState = createInitialState();
       renderAll();
-    };
+      document.getElementById('mainMenuOverlay')?.classList.remove('hidden');
+    });
   </script>
 </body>
 </html>
