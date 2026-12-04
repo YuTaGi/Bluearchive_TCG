@@ -3412,6 +3412,9 @@
     /* ==========================================================================
        11. UI RENDERING FUNCTIONS
        ========================================================================== */
+    // Prevent the Host screen from rendering the Guest's temporary perspective.
+    let p2pApplyingGuestAction = false;
+
     function renderAll() {
       if (!gameState) return;
       renderTopBars();
@@ -3420,6 +3423,11 @@
       renderPlayerHand();
       renderInspector();
       renderLogs();
+
+      // Broadcast authoritative Host state after each rendered game update.
+      if (!p2pApplyingGuestAction && p2pSession?.connected && p2pSession.role === 'host') {
+        broadcastFullStateToPeer();
+      }
     }
 
     function renderTopBars() {
@@ -4727,44 +4735,51 @@ server.listen(PORT, '0.0.0.0', () => {
         return;
       }
 
-      if (msg.type === 'guest_action' && p2pSession.role === 'host') {
-        // Map Guest's perspective ('player' = Guest, 'ai' = Host) onto Host's state ('ai' = Guest, 'player' = Host)
-        if (gameState.activeSide !== 'ai') return;
-        const prevActive = gameState.activeSide;
-        const prevPhase = gameState.phase;
+      if (msg.type === 'guest_ready' && p2pSession.role === 'host') {
+        broadcastFullStateToPeer();
+        return;
+      }
 
-        // Temporarily swap player/ai view to execute guest's action cleanly, then swap back
+      if (msg.type === 'guest_action' && p2pSession.role === 'host') {
+        if (!gameState || gameState.activeSide !== 'ai') return;
+
         const hostPlayer = gameState.player;
         const hostAi = gameState.ai;
-        gameState.player = hostAi;
-        gameState.ai = hostPlayer;
-        gameState.activeSide = 'player';
-
-        if (msg.action === 'hand_click') {
-          onPlayerHandCardClick(msg.handIndex);
-        } else if (msg.action === 'player_field_click') {
-          onPlayerFieldZoneClick(msg.zoneIndex);
-        } else if (msg.action === 'ai_field_click') {
-          onAiFieldZoneClick(msg.zoneIndex);
-        } else if (msg.action === 'ai_leader_click') {
-          onAiLeaderClick();
-        } else if (msg.action === 'enter_attack') {
-          enterAttackPhase('player');
-        } else if (msg.action === 'end_turn') {
-          // Restore real sides first, then start the Host's own turn
-          gameState.ai = gameState.player;
-          gameState.player = hostPlayer;
-          beginTurn('player');
-          broadcastFullStateToPeer();
-          return;
-        }
-
-        const nextActiveAfterAction = gameState.activeSide === 'player' ? 'ai' : 'player';
-        gameState.ai = gameState.player;
-        gameState.player = hostPlayer;
-        gameState.activeSide = nextActiveAfterAction;
-        if (prevPhase === 'battle' && gameState.phase === 'main' && prevActive === 'ai') {
+        p2pApplyingGuestAction = true;
+        try {
+          // Execute the action against the Guest's perspective without showing
+          // that temporary board on the Host's screen.
+          gameState.player = hostAi;
+          gameState.ai = hostPlayer;
           gameState.activeSide = 'player';
+
+          if (msg.action === 'hand_click') {
+            onPlayerHandCardClick(msg.handIndex);
+          } else if (msg.action === 'player_field_click') {
+            onPlayerFieldZoneClick(msg.zoneIndex);
+          } else if (msg.action === 'ai_field_click') {
+            onAiFieldZoneClick(msg.zoneIndex);
+          } else if (msg.action === 'ai_leader_click') {
+            onAiLeaderClick();
+          } else if (msg.action === 'enter_attack') {
+            enterAttackPhase('player');
+          } else if (msg.action === 'end_turn') {
+            gameState.player = hostPlayer;
+            gameState.ai = hostAi;
+            gameState.activeSide = 'player';
+            p2pApplyingGuestAction = false;
+            beginTurn('player');
+            renderAll();
+            broadcastFullStateToPeer();
+            return;
+          }
+
+          const nextActive = gameState.activeSide === 'player' ? 'ai' : 'player';
+          gameState.player = hostPlayer;
+          gameState.ai = hostAi;
+          gameState.activeSide = nextActive;
+        } finally {
+          p2pApplyingGuestAction = false;
         }
         renderAll();
         broadcastFullStateToPeer();
@@ -4903,8 +4918,12 @@ server.listen(PORT, '0.0.0.0', () => {
         updateP2PStatusUI();
         closeP2PLobbyModal();
         showToast('เชื่อมต่อกับเพื่อนสำเร็จแล้ว!');
-        if (p2pSession.role === 'host') startNewGame();
-        else setTimeout(() => sendPeerMessage({ type: 'guest_ready' }), 100);
+        if (p2pSession.role === 'host') {
+          startNewGame();
+          setTimeout(() => broadcastFullStateToPeer(), 150);
+        } else {
+          setTimeout(() => sendPeerMessage({ type: 'guest_ready' }), 100);
+        }
       });
       conn.on('data', data => {
         try { handleIncomingPeerMessage(typeof data === 'string' ? JSON.parse(data) : data); }
